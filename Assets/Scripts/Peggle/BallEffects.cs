@@ -53,6 +53,11 @@ public class BallEffects : MonoBehaviour
     [Tooltip("Keeps the physics collider the same size while the visual squashes.")]
     [SerializeField] private bool keepColliderSize = true;
 
+    [Header("Peg bounce squash")]
+    [SerializeField] private bool squashOnPegs = true;
+    [Tooltip("Peg hits squash this fraction of the wall squash (1 = same as wall).")]
+    [SerializeField, Range(0f, 1.5f)] private float pegSquashMultiplier = 0.6f;
+
     [Header("Shrink + vanish")]
     [SerializeField] private float shrinkDuration = 0.25f;
     [SerializeField] private AnimationCurve shrinkCurve = AnimationCurve.EaseInOut(0, 1, 1, 0);
@@ -105,10 +110,19 @@ public class BallEffects : MonoBehaviour
         return c;
     }
 
-    // ---------- Wall hit ----------
+    // ---------- Wall / peg hit ----------
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (IsVanishing) return;
+
+        // Pegs: squash only, no wall VFX or sound
+        if (squashOnPegs && IsPeg(collision.collider))
+        {
+            Vector2 pegNormal = collision.contactCount > 0 ? collision.GetContact(0).normal : Vector2.up;
+            TrySquash(collision.relativeVelocity.magnitude, pegNormal, pegSquashMultiplier);
+            return;
+        }
+
         if (!IsWall(collision.collider)) return;
 
         Vector2 normal = Vector2.up;
@@ -191,8 +205,14 @@ public class BallEffects : MonoBehaviour
             && other.GetComponentInParent<BallEffects>() == null;
     }
 
+    private bool IsPeg(Collider2D other)
+    {
+        return other.GetComponentInParent<FeedbackBalls>() != null
+            && other.GetComponentInParent<BallEffects>() == null;
+    }
+
     // ---------- Squash and stretch ----------
-    private void TrySquash(float impactSpeed, Vector2 worldNormal)
+    private void TrySquash(float impactSpeed, Vector2 worldNormal, float amountMultiplier = 1f)
     {
         if (impactSpeed < minImpactSpeed) return;
         if (Time.time - lastSquashTime < squashCooldown) return;
@@ -220,7 +240,7 @@ public class BallEffects : MonoBehaviour
             StopCoroutine(squashRoutine);
         }
 
-        squashRoutine = StartCoroutine(SquashRoutine(nx2, ny2, squashAmount * strength));
+        squashRoutine = StartCoroutine(SquashRoutine(nx2, ny2, squashAmount * strength * amountMultiplier));
     }
 
     private IEnumerator SquashRoutine(float nx2, float ny2, float amplitude)

@@ -6,8 +6,9 @@ public class Outliner : MonoBehaviour
 
     private void OnMouseOver()
     {
-        Outline.SetActive(true);
+        Outline.SetActive(!PhoneState.IsOpen);
     }
+
     private void OnMouseExit()
     {
         Outline.SetActive(false);

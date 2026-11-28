@@ -1670,7 +1670,10 @@ MonoBehaviour:
   - {fileID: 3074454411875187959}
   - {fileID: 2150870254650650727}
   refreshCutinImages:
-  - {fileID: 6425758353222790931}
+  - {fileID: 7260721564148720724}
+  - {fileID: 6457398034117111639}
+  - {fileID: 8292556434538831370}
+  - {fileID: 6320895161431046151}
   damageBallPrefab: {fileID: 2717892554777837764, guid: 85401a63e7953954a816ac060cff60d6, type: 3}
   healBallPrefab: {fileID: 2717892554777837764, guid: 12bf4a82eb5c406419f8ae330154591b, type: 3}
   cloneBallPrefab: {fileID: 2717892554777837764, guid: a43d08ea1fcdf924792dd7af3b2acc54, type: 3}
@@ -4592,14 +4595,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.9433962, g: 0, b: 0.008619956, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!1 &491796983932566966 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1107505128194702137, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4622,14 +4625,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.504717, g: 0.97093135, b: 1, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!4 &990136476526082385 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 301806229466988510, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4690,14 +4693,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.9433962, g: 0, b: 0.008619956, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!114 &2296021795214985553 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1607938328119168990, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4758,14 +4761,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.9433962, g: 0, b: 0.008619956, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!114 &3074454411875187959 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2533054012197747320, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4805,14 +4808,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.504717, g: 0.97093135, b: 1, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!1 &3909695727543859744 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4598060076639616175, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4893,14 +4896,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.2, g: 1, b: 0.3, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!114 &5520177636286556075 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4978180300849094948, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4929,14 +4932,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.2, g: 1, b: 0.3, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!1 &5699550344046057193 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5086057239241642086, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4954,14 +4957,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.504717, g: 0.97093135, b: 1, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!224 &5780520178347494975 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6464099994277120176, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -5054,17 +5057,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5847612166641034758, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
   m_PrefabInstance: {fileID: 688365521894065807}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6425758353222790931 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5810050230435490204, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
-  m_PrefabInstance: {fileID: 688365521894065807}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &6457398034117111639 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5769350296853834200, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -5098,14 +5090,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.2, g: 1, b: 0.3, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!114 &6959404388724091214 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7573178397542510529, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -5176,14 +5168,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.2, g: 1, b: 0.3, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!224 &8137864386205435578 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8746571295686950965, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -5244,14 +5236,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8c89c72bb1b8648a7eeaaf53494ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
   color: {r: 0.9433962, g: 0, b: 0.008619956, a: 1}
+  referenceHeight: 580
   outlinePixels: 6
   glowPixels: 28
   glowIntensity: 1.6
-  padding: 0.12
   pulseAmount: 0.25
   pulseSpeed: 8
-  glowShader: {fileID: 4800000, guid: 344b9cc7672623543bf45e7e14d4b3ff, type: 3}
 --- !u!114 &9055563764477876882 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8369451210629258269, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}

@@ -89,8 +89,9 @@ public class ShopCanvas : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (PhoneState.IsOpen) return;
         if (exiting) return;
-        if (!CameraLock.TryAcquire(this)) return;   // the duplicate line is gone
+        if (!CameraLock.TryAcquire(this)) return;
 
         if (currentState == CameraState.Origin)
         {
@@ -113,7 +114,7 @@ public class ShopCanvas : MonoBehaviour
         {
             float waited = Time.time - step1Time;
 
-            bool clicked = Input.GetMouseButtonDown(0) && waited > 0.4f;   // 0.4s guard so the first click doesn't count twice
+            bool clicked = Input.GetMouseButtonDown(0) && waited > 0.4f && !PhoneState.IsOpen;
             bool auto = autoOpen && waited > autoOpenDelay;
 
             if (clicked || auto)
@@ -214,11 +215,8 @@ public class ShopCanvas : MonoBehaviour
         transitionMaterial.SetFloat("_Progress", 0f);
     }
 
-
-
     void GetShopPose(out Vector3 position, out Quaternion rotation)
     {
-        // Step 1 pose: target 1 position + turn from the original facing
         Vector3 pos1 = targetStep1 != null
             ? targetStep1.position + targetStep1.TransformDirection(offsetStep1)
             : oriPosition;
@@ -229,7 +227,6 @@ public class ShopCanvas : MonoBehaviour
 
         if (currentState == CameraState.Step2_Canvas && targetStep2 != null)
         {
-            // Step 2 pose: move to target 2
             position = targetStep2.position + targetStep2.TransformDirection(offsetStep2);
             rotation = useTarget2Rotation ? targetStep2.rotation : rot1;
         }

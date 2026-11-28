@@ -6,6 +6,7 @@ public class ShopClickAudioTrigger : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (PhoneState.IsOpen) return;
         if (ShopAudioAndDialogueManager.Instance == null) return;
 
         clickCount++;
