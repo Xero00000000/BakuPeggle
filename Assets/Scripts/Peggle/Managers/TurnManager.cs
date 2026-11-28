@@ -146,33 +146,6 @@ public class TurnManager : MonoBehaviour
 
     void Start()
     {
-        persistentBullshit = GameObject.Find("PersistentBullshit");
-
-        if (!persistentBullshit)
-        {
-            bombShit.SetActive(true);
-            duplicateShit.SetActive(true);
-        }
-        else
-        {
-            if (persistentBullshit.GetComponent<PersistentBullshit>().bakugan1 == true)
-            {
-                bombShit.SetActive(true);
-            }
-            else
-            {
-                bombShit.SetActive(false);
-            }
-            if (persistentBullshit.GetComponent<PersistentBullshit>().bakugan2 == true)
-            {
-                duplicateShit.SetActive(true);
-            }
-            else
-            {
-                duplicateShit.SetActive(false);
-            }
-        }
-
         HideAllCutins();
 
         player1CurrentHP = player1MaxHP;
