@@ -192,6 +192,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Prefab Nivel
       objectReference: {fileID: 0}
+    - target: {fileID: 4369493906956864014, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 4369493906956864014, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RToReload, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 4636380667711755374, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: move
       value: 1
