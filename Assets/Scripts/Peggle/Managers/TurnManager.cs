@@ -70,6 +70,7 @@ public class TurnManager : MonoBehaviour
     [Tooltip("Number of this level (1, 2, 3...). Winning it unlocks the next one.")]
     [SerializeField] private int levelNumber = 1;
 
+
     [Header("Safety")]
     [Tooltip("If a turn takes longer than this after the player shoots, it is forced to end. 0 = disabled.")]
     [SerializeField] private float turnTimeout = 20f;

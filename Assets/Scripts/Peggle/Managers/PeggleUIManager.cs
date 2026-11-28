@@ -128,6 +128,9 @@ public class PeggleUIManager : MonoBehaviour
     [Header("Ability Feedback")]
     [SerializeField] private AbilityFeedbackPlayer abilityFeedback;
 
+    [Header("Duplicate Marbeast Visual")]
+    [SerializeField] private DuplicateBallVisual duplicateVisual;
+
     [Header("Sonidos y Shake")]
     [SerializeField] private AudioClip abilityInSound;
     [SerializeField] private AudioClip hitSound;
@@ -137,6 +140,9 @@ public class PeggleUIManager : MonoBehaviour
 
     [Header("Referencias")]
     [SerializeField] private TurnManager turnManager;
+
+    [Header("Game Over Timing")]
+    [SerializeField] private float gameOverScreenDelay = 1.0f;   // pause after the damage anim before Win/Lose shows
 
     private bool isAbilityOn = false;
 
@@ -200,12 +206,13 @@ public class PeggleUIManager : MonoBehaviour
             case 0: //first turn
                 StartSetUp();
                 break;
-            case 1: //other turns
+            case 1: //other turns (turn ended)
+                if (duplicateVisual != null) duplicateVisual.Restore();
                 StartCoroutine(EndTurnRoutine());
-                Debug.Log("eeeeeh");
-                break; 
+                break;
             case 2: //ability use
-                Debug.Log("ooooooh");
+                if (duplicateVisual != null && this.turnManager != null && this.turnManager.CurrentAbility == 2)
+                    duplicateVisual.Split();
                 StartCoroutine(AbilityAnimSetActive());
                 break;
             case 3: //reset turn
@@ -548,9 +555,27 @@ public class PeggleUIManager : MonoBehaviour
         if (player1PointsCanvas != null) player1PointsCanvas.SetActive(false);
         if (player2PointsCanvas != null) player2PointsCanvas.SetActive(false);
         if (turnNoticeCanvas != null) turnNoticeCanvas.SetActive(false);
-        
 
-        if (player1CurrentHP > player2CurrentHP)
+        bool playerWon = player1CurrentHP > player2CurrentHP;   // decide now, show later
+        StartCoroutine(ShowGameOverScreenRoutine(playerWon));
+
+        Continue.Raise(this, 0);   // tells TurnManager the game is over
+    }
+
+    private IEnumerator ShowGameOverScreenRoutine(bool playerWon)
+    {
+        // Wait for any damage numbers still flying
+        float timeout = 3f;
+        while (arrivalsPending > 0 && timeout > 0f)
+        {
+            timeout -= Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        // Let the health bar / damage effect finish
+        yield return new WaitForSecondsRealtime(gameOverScreenDelay);
+
+        if (playerWon)
         {
             if (winCanvas != null) winCanvas.SetActive(true);
         }
@@ -558,8 +583,6 @@ public class PeggleUIManager : MonoBehaviour
         {
             if (loseCanvas != null) loseCanvas.SetActive(true);
         }
-
-        Continue.Raise(this, 0);   // NEW: tells TurnManager the game is over
     }
 
     public void AddPoints(Component sender, bool player, int type)

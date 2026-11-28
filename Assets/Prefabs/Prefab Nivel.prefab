@@ -2576,6 +2576,7 @@ MonoBehaviour:
   abilityImageTransforms:
   - {fileID: 0}
   abilityFeedback: {fileID: 607596848514330690}
+  duplicateVisual: {fileID: 5250056226604190627}
   abilityInSound: {fileID: 8300000, guid: f2a14880c4289f24baa7eebc3649b91d, type: 3}
   hitSound: {fileID: 8300000, guid: cae0f46c9249b3340b57732f8d960f8a, type: 3}
   enemyUIElementsToShake:
@@ -2584,6 +2585,7 @@ MonoBehaviour:
   shakeIntensity: 15
   shakeDuration: 0.3
   turnManager: {fileID: 2451036635141972937}
+  gameOverScreenDelay: 2
 --- !u!114 &7854191209995028461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4503,6 +4505,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 370008350868251994, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 370008350868251994, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 1310102725407651504, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -4539,6 +4549,12 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8421734118220246095, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5250056226604190627}
+    - targetCorrespondingSourceObject: {fileID: 5248586567517974919, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2909492224739393355}
     - targetCorrespondingSourceObject: {fileID: 2399730567077476138, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8112442320678866811}
@@ -4633,6 +4649,17 @@ MonoBehaviour:
   glowIntensity: 1.6
   pulseAmount: 0.25
   pulseSpeed: 8
+--- !u!114 &873799375438621881 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 409206533313096246, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+  m_PrefabInstance: {fileID: 688365521894065807}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4709403358808831752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &990136476526082385 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 301806229466988510, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -4863,6 +4890,20 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5248586567517974919, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
   m_PrefabInstance: {fileID: 688365521894065807}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2909492224739393355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4709403358808831752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc38c19a4d355c940bbdf1da3d820f88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reference: {fileID: 873799375438621881}
+  alphaThreshold: 0.1
 --- !u!1 &5047626710487827849 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5728954159399027462, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
@@ -5244,6 +5285,26 @@ MonoBehaviour:
   glowIntensity: 1.6
   pulseAmount: 0.25
   pulseSpeed: 8
+--- !u!1 &9038040851805203136 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8421734118220246095, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+  m_PrefabInstance: {fileID: 688365521894065807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5250056226604190627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9038040851805203136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d2e94ba72f52745b6a0f6452c038eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ballImage: {fileID: 873799375438621881}
+  splitScale: 0.5
+  maxVisualBalls: 3
 --- !u!114 &9055563764477876882 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8369451210629258269, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
