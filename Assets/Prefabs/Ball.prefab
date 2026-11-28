@@ -216,6 +216,8 @@ MonoBehaviour:
   fullImpactSpeed: 12
   squashCooldown: 0.05
   keepColliderSize: 1
+  squashOnPegs: 1
+  pegSquashMultiplier: 0.7
   shrinkDuration: 0.25
   shrinkCurve:
     serializedVersion: 2

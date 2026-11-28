@@ -668,9 +668,22 @@ MonoBehaviour:
   pairColor: {r: 0.6, g: 0.2, b: 1, a: 1}
   useExitDirection: 0
   exitSpeedMultiplier: 1
+  swirlInDuration: 0.3
+  emergeDuration: 0.2
+  swirlTurns: 1.5
+  spinSpeed: 720
+  swirlClockwise: 1
+  cooldown: 0.75
+  cooldownBrightness: 0.35
   teleportSound: {fileID: 8300000, guid: 001082e5ce617f54597ba20cbf476db9, type: 3}
+  teleportVolume: 1
   pulseScale: 1.3
   pulseDuration: 0.15
+  teleportVfxPrefab: {fileID: 5441388663659784904}
+  vfxLifetime: 1.5
+  tintVfxWithPairColor: 1
+  vfxColorProperties:
+  - Color
 --- !u!1001 &6519900513121897864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -682,6 +695,46 @@ PrefabInstance:
     - target: {fileID: 1295036483090245440, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
       propertyPath: m_Name
       value: Explosion Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_Asset
+      value: 
+      objectReference: {fileID: 8926484042661614526, guid: 2af8acd834cb58e47993374a4fb2f350, type: 3}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[1].m_Value.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[1].m_Value.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[1].m_Value.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[2].m_Value.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[2].m_Value.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[2].m_Value.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[3].m_Value.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[3].m_Value.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009900033438102574, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+      propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[3].m_Value.y
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6078388707800551688, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -731,5 +784,10 @@ PrefabInstance:
 --- !u!4 &1018254051398524032 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6078388707800551688, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
+  m_PrefabInstance: {fileID: 6519900513121897864}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5441388663659784904 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1295036483090245440, guid: b228e9ebaa987954e9e9174d75af639c, type: 3}
   m_PrefabInstance: {fileID: 6519900513121897864}
   m_PrefabAsset: {fileID: 0}

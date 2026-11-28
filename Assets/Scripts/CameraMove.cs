@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System.Collections;
 
-// Necesario para el arrastre de la escena en el Inspector
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -20,6 +19,10 @@ public class CameraMove : MonoBehaviour
     public float offsetX = 0f;
     public float offsetY = 0f;
     public float offsetZ = 0f;
+
+    [Header("Focus")]
+    [Tooltip("Empty object placed on the door. The camera approaches and looks at it. If empty, the object's own pivot is used.")]
+    [SerializeField] private Transform focusPoint;
 
     [Header("SCENE")]
 #if UNITY_EDITOR
@@ -87,7 +90,6 @@ public class CameraMove : MonoBehaviour
             _transitionMat.SetFloat("_Progress", 0f);
             _transitionMat.SetFloat("_GridSize", diamondSize);
 
-            // SHADER 
             GameObject canvasObj = new GameObject("TransitionCanvas");
             Canvas canvas = canvasObj.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -108,13 +110,17 @@ public class CameraMove : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (PhoneState.IsOpen) return;
+
         if (!isClose && !isTransitioning)
         {
             if (!CameraLock.TryAcquire(this)) return;   // shop or gacha is in use
 
-            Vector3 moveTowardsCamera = (oriPosition - transform.position).normalized;
-            objPos = transform.position + (moveTowardsCamera * _closeDistance) + new Vector3(offsetX, offsetY, offsetZ);
-            objRot = Quaternion.LookRotation(transform.position - objPos);
+            Vector3 focusPos = focusPoint != null ? focusPoint.position : transform.position;
+
+            Vector3 moveTowardsCamera = (oriPosition - focusPos).normalized;
+            objPos = focusPos + (moveTowardsCamera * _closeDistance) + new Vector3(offsetX, offsetY, offsetZ);
+            objRot = Quaternion.LookRotation(focusPos - objPos);
             isClose = true;
 
             Invoke("SceneLoader", 0.2f);
@@ -143,7 +149,7 @@ public class CameraMove : MonoBehaviour
                     load = false;
                     CancelInvoke("SceneLoader");
                 }
-                else if (Input.GetMouseButtonDown(0) && load)
+                else if (Input.GetMouseButtonDown(0) && load && !PhoneState.IsOpen)
                 {
                     LoadNextScene();
                 }

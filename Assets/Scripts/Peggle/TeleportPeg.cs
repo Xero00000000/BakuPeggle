@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(Collider2D))]
 public class TeleportPeg : MonoBehaviour
@@ -37,6 +38,14 @@ public class TeleportPeg : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float teleportVolume = 1f;
     [SerializeField] private float pulseScale = 1.3f;
     [SerializeField] private float pulseDuration = 0.15f;
+
+    [Header("VFX")]
+    [Tooltip("Prefab containing a Visual Effect (root or child).")]
+    [SerializeField] private GameObject teleportVfxPrefab;
+    [SerializeField] private float vfxLifetime = 1.5f;
+    [SerializeField] private bool tintVfxWithPairColor = true;
+    [Tooltip("Exposed Color properties in the VFX Graph that receive the pair color.")]
+    [SerializeField] private string[] vfxColorProperties = { "Color" };
 
     // Balls that just arrived here and must leave the trigger before they can teleport again
     private readonly HashSet<GameObject> ignoredBalls = new HashSet<GameObject>();
@@ -205,6 +214,8 @@ public class TeleportPeg : MonoBehaviour
 
     public void PlayFeedback()
     {
+        SpawnTeleportVfx();
+
         if (teleportSound != null)
         {
             GameObject soundObj = new GameObject("TempTeleportAudio");
@@ -223,6 +234,34 @@ public class TeleportPeg : MonoBehaviour
         if (pulseRoutine != null) StopCoroutine(pulseRoutine);
         transform.localScale = baseScale;
         pulseRoutine = StartCoroutine(Pulse());
+    }
+
+    private void SpawnTeleportVfx()
+    {
+        if (teleportVfxPrefab == null) return;
+
+        GameObject go = Instantiate(teleportVfxPrefab, transform.position, Quaternion.identity);
+        go.SetActive(true);
+
+        foreach (VisualEffect vfx in go.GetComponentsInChildren<VisualEffect>(true))
+        {
+            vfx.gameObject.SetActive(true);
+
+            if (tintVfxWithPairColor && vfxColorProperties != null)
+            {
+                foreach (string prop in vfxColorProperties)
+                {
+                    if (string.IsNullOrEmpty(prop)) continue;
+                    int id = Shader.PropertyToID(prop);
+                    if (vfx.HasVector4(id)) vfx.SetVector4(id, pairColor);
+                }
+            }
+
+            vfx.Reinit();
+            vfx.Play();
+        }
+
+        Destroy(go, vfxLifetime);
     }
 
     private IEnumerator Pulse()
