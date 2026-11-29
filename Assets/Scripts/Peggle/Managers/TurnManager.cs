@@ -64,12 +64,24 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private GameObject pegPrefab;
     [SerializeField] private int refreshNumber;
 
+    [Header("Balance")]
+    [Tooltip("Points per peg hit. Same for every peg color. Additive: each hit adds this amount.")]
+    [SerializeField] private int pointsPerHit = 20;
+    [Tooltip("Multiplier when the ball's color matches the peg's color")]
+    [SerializeField] private float matchMultiplier = 2f;
+    [Tooltip("Peg type that matches each ball. Index = ability (0 Damage, 1 Heal, 2 Duplicate, 3 Bomb). -1 = none")]
+    [SerializeField] private int[] abilityToPegType = { 0, 1, 2, -1 };
+    [Tooltip("Ability charge per peg hit")]
+    [SerializeField] private int chargePerHit = 15;
+    [SerializeField] private float chargeMultiplier = 1f;
+    [Tooltip("Max balls fired per shot (limits the Duplicate ability)")]
+    [SerializeField] private int maxBallsCap = 3;
+
     [Header("Recompensa")]
     [SerializeField] private int winReward = 100;
     [Header("Nivel")]
     [Tooltip("Number of this level (1, 2, 3...). Winning it unlocks the next one.")]
     [SerializeField] private int levelNumber = 1;
-
 
     [Header("Safety")]
     [Tooltip("If a turn takes longer than this after the player shoots, it is forced to end. 0 = disabled.")]
@@ -262,24 +274,32 @@ public class TurnManager : MonoBehaviour
         ShootEnemyBall();
     }
 
+    // True if the currently selected ball has the same color as this peg type
+    public bool BallMatchesPeg(int pegType)
+    {
+        return abilityToPegType != null
+            && currentAbility >= 0
+            && currentAbility < abilityToPegType.Length
+            && abilityToPegType[currentAbility] == pegType;
+    }
+
+    // Single source of truth for peg values, also used by PeggleUIManager
+    public void GetPegValue(int type, Component sender, out int points, out int charge)
+    {
+        // 1 normally, 0.5 on later hits of multi-hit pegs. Not related to the combo.
+        float mult = sender is FeedbackBalls hitPeg ? hitPeg.PointsMultiplier : 1f;
+
+        float match = BallMatchesPeg(type) ? matchMultiplier : 1f;
+
+        points = Mathf.RoundToInt(pointsPerHit * mult * match);
+        charge = Mathf.RoundToInt(chargePerHit * mult * chargeMultiplier);
+    }
+
     public void AddPoints(Component sender, bool player, int type)
     {
         if (isGameOver) return;
 
-        int points = 0;
-        int charge = 0;
-        switch (type)
-        {
-            case 0: points = 15; charge += 15; break;
-            case 1: points = 30; charge += 30; break;
-            case 2: points = 60; charge += 15; break;
-        }
-
-        if (sender is FeedbackBalls hitPeg)
-        {
-            points = Mathf.RoundToInt(points * hitPeg.PointsMultiplier);
-            charge = Mathf.RoundToInt(charge * hitPeg.PointsMultiplier);
-        }
+        GetPegValue(type, sender, out int points, out int charge);
 
         if (player)
         {
@@ -418,7 +438,7 @@ public class TurnManager : MonoBehaviour
         {
             case 0: player2CurrentHP -= effectValue; break;
             case 1: player1CurrentHP = Mathf.Min(player1MaxHP, player1CurrentHP + effectValue); break;
-            case 2: maxBalls += 1; break;
+            case 2: maxBalls = Mathf.Min(maxBalls + 1, maxBallsCap); break;
             case 3:
                 for (int i = 0; i < refreshNumber; i++)
                 {

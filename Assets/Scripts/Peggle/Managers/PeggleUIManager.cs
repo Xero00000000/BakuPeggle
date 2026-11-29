@@ -25,6 +25,9 @@ public class PeggleUIManager : MonoBehaviour
     [SerializeField] private float bounceScale = 1.2f;
     [SerializeField] private float animSpeed = 6f;
 
+    [Header("Duplicate Marbeast Visual")]
+    [SerializeField] private DuplicateBallVisual duplicateVisual;
+
     [Header("Barra de Habilidad")]
     [SerializeField] private Graphic abilityBar;
     [Tooltip("Color base de la barra por habilidad: 0 Damage, 1 Heal, 2 Duplicate, 3 Bomb")]
@@ -45,8 +48,8 @@ public class PeggleUIManager : MonoBehaviour
     private bool lastCanUse;
     private int lastAbilityIndex = -1;
 
-    [Range(0f, 1f)] [SerializeField] private float minOpacity = 0.3f;
-    [Range(0f, 1f)] [SerializeField] private float maxOpacity = 1.0f;
+    [Range(0f, 1f)][SerializeField] private float minOpacity = 0.3f;
+    [Range(0f, 1f)][SerializeField] private float maxOpacity = 1.0f;
 
     private bool animActive = false;
     private Coroutine animCoroutine;
@@ -62,6 +65,9 @@ public class PeggleUIManager : MonoBehaviour
     [Header("Canvas de Juego (Win/Lose)")]
     [SerializeField] private GameObject winCanvas;
     [SerializeField] private GameObject loseCanvas;
+
+    [Header("Game Over Timing")]
+    [SerializeField] private float gameOverScreenDelay = 1.0f;   // pause after the damage anim before Win/Lose shows
 
     [Header("UI Puntos")]
     [SerializeField] private GameObject player1PointsCanvas;
@@ -93,22 +99,18 @@ public class PeggleUIManager : MonoBehaviour
     private DamageNumber pendingToPlayer;   // total the enemy deals
     private int arrivalsPending;
 
-    [Header("Combo: color coincidente")]
-    [Tooltip("Tipo de peg que coincide con cada bola. Índice = habilidad (0 Damage, 1 Heal, 2 Duplicate, 3 Bomb). -1 = ninguno.")]
-    [SerializeField] private int[] abilityToPegType = new int[] { 0, 1, 2, -1 };
-
     [Header("Configuración de Turnos y Tiempos")]
     [SerializeField] private GameObject turnNoticeCanvas;
     [SerializeField] private TextMeshProUGUI turnNoticeText;
     [SerializeField] private List<RectTransform> turnNoticeElements;
     [SerializeField] private float initialTurnDelay = 1.5f;
     [SerializeField] private float turnNoticeDuration = 1.5f;
-   
+
     [SerializeField] private float delayBeforeTurnNotice = 1.0f;
     [SerializeField] private MonoBehaviour scriptToDisable;
 
     [Header("Testeo de Animaciones del Cartel (Inspector)")]
-    [Range(-1, 5)] [SerializeField] private int forcedAnimStyle = -1;
+    [Range(-1, 5)][SerializeField] private int forcedAnimStyle = -1;
 
     private Coroutine hideP1Coroutine;
     private Coroutine hideP2Coroutine;
@@ -128,9 +130,6 @@ public class PeggleUIManager : MonoBehaviour
     [Header("Ability Feedback")]
     [SerializeField] private AbilityFeedbackPlayer abilityFeedback;
 
-    [Header("Duplicate Marbeast Visual")]
-    [SerializeField] private DuplicateBallVisual duplicateVisual;
-
     [Header("Sonidos y Shake")]
     [SerializeField] private AudioClip abilityInSound;
     [SerializeField] private AudioClip hitSound;
@@ -141,12 +140,9 @@ public class PeggleUIManager : MonoBehaviour
     [Header("Referencias")]
     [SerializeField] private TurnManager turnManager;
 
-    [Header("Game Over Timing")]
-    [SerializeField] private float gameOverScreenDelay = 1.0f;   // pause after the damage anim before Win/Lose shows
-
     private bool isAbilityOn = false;
 
-    
+
     private List<Vector2> turnNoticeOriginalPos = new List<Vector2>();
 
 
@@ -191,6 +187,7 @@ public class PeggleUIManager : MonoBehaviour
         }
     }
 
+    // NOTE: the parameter "turnManager" hides the field of the same name, so the field is read as this.turnManager
     public void AnimatingUI(Component turnManager, int[] variables)
     {
         player1CurrentHP = variables[1];
@@ -216,12 +213,11 @@ public class PeggleUIManager : MonoBehaviour
                 StartCoroutine(AbilityAnimSetActive());
                 break;
             case 3: //reset turn
-                Debug.Log("uuuuuuh");
+                // Unchanged from your original: this is not started as a coroutine, so the notice doesn't run.
+                // If you want it, use StartCoroutine(ShowTurnNoticeRoutine()); (it freezes Time.timeScale while it plays)
                 ShowTurnNoticeRoutine();
                 break;
         }
-
-        Debug.Log("aaaaah");
     }
 
     private void StartSetUp()
@@ -240,8 +236,6 @@ public class PeggleUIManager : MonoBehaviour
             }
         }
 
-        
-
         turnNoticeOriginalPos.Clear();
         foreach (var rt in turnNoticeElements)
         {
@@ -252,7 +246,6 @@ public class PeggleUIManager : MonoBehaviour
         if (player1HealthUI != null) player1HealthUI.ShowHealthText();
         if (player2HealthUI != null) player2HealthUI.ShowHealthText();
 
-        //
         if (abilityChargeBar != null) abilityChargeBar.text = abilityCharge.ToString();
 
         if (winCanvas != null) winCanvas.SetActive(false);
@@ -260,7 +253,6 @@ public class PeggleUIManager : MonoBehaviour
         if (player1PointsCanvas != null) player1PointsCanvas.SetActive(false);
         if (player2PointsCanvas != null) player2PointsCanvas.SetActive(false);
         if (turnNoticeCanvas != null) turnNoticeCanvas.SetActive(false);
-       
 
         foreach (var img in abilityImageTransforms)
         {
@@ -478,9 +470,6 @@ public class PeggleUIManager : MonoBehaviour
         if (area != null) slot.KeepInsideArea(area.WorldRect);
 
         slot.BringToFront(Camera.main);
-
-
-
     }
 
     private void FlyToHealth(DamageNumber num, bool toEnemy)
@@ -587,23 +576,10 @@ public class PeggleUIManager : MonoBehaviour
 
     public void AddPoints(Component sender, bool player, int type)
     {
-        if (isGameOver) return;
+        if (isGameOver || turnManager == null) return;
 
-        int points = 0;
-        int charge = 0;
-        switch (type)
-        {
-            case 0: points = 15; charge += 15; break;
-            case 1: points = 30; charge += 30; break;
-            case 2: points = 60; charge += 15; break;
-        }
-
-        // Multi-hit pegs (the squares) give less on every hit after the first
-        if (sender is FeedbackBalls hitPeg)
-        {
-            points = Mathf.RoundToInt(points * hitPeg.PointsMultiplier);
-            charge = Mathf.RoundToInt(charge * hitPeg.PointsMultiplier);
-        }
+        // Same values as TurnManager, so the numbers shown match the damage dealt
+        turnManager.GetPegValue(type, sender, out int points, out int charge);
 
         int runningTotal;
         if (player)
@@ -631,13 +607,7 @@ public class PeggleUIManager : MonoBehaviour
         {
             textColor = fb.TextColor;
             streak = fb.HitStreak;
-
-            if (turnManager != null)
-            {
-                int ability = turnManager.CurrentAbility;
-                if (abilityToPegType != null && ability >= 0 && ability < abilityToPegType.Length)
-                    matchesBall = abilityToPegType[ability] == fb.PegType;
-            }
+            matchesBall = turnManager.BallMatchesPeg(fb.PegType);
         }
 
         string label = streak > 1 ? $"{runningTotal} (x{streak})" : runningTotal.ToString();
@@ -664,7 +634,6 @@ public class PeggleUIManager : MonoBehaviour
         bool hasCharge = abilityCharge >= required;
         bool canUse = hasCharge && turnManager != null && turnManager.PlayerCanAct;
 
-        
         // Default color while charging, the ball's color (lightened) once the ability can be used
         barNormalColor = abilityBarDefaultColor;
         barTargetColor = hasCharge

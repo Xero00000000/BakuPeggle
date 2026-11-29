@@ -1687,6 +1687,12 @@ MonoBehaviour:
   refreshArea: {fileID: 4937823510322406117}
   pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
   refreshNumber: 5
+  pointsPerHit: 20
+  matchMultiplier: 2
+  abilityToPegType: 00000000010000000200000001000000
+  chargePerHit: 15
+  chargeMultiplier: 1
+  maxBallsCap: 3
   winReward: 100
   levelNumber: 2
   turnTimeout: 20
@@ -2527,6 +2533,7 @@ MonoBehaviour:
   - {fileID: 4318645313933539220}
   bounceScale: 1.25
   animSpeed: 6
+  duplicateVisual: {fileID: 5250056226604190627}
   abilityBar: {fileID: 5520177636286556075}
   abilityBarColors:
   - {r: 0.8313726, g: 0, b: 0, a: 1}
@@ -2543,6 +2550,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 1617200633810185869}
   winCanvas: {fileID: 3909695727543859744}
   loseCanvas: {fileID: 7085785953657546456}
+  gameOverScreenDelay: 2
   player1PointsCanvas: {fileID: 0}
   player1PointsText: {fileID: 0}
   player2PointsCanvas: {fileID: 0}
@@ -2560,7 +2568,6 @@ MonoBehaviour:
   flyEndScale: 0.25
   playerBoardArea: {fileID: 4148601397638812156}
   enemyBoardArea: {fileID: 8328858105449300141}
-  abilityToPegType: 00000000010000000200000001000000
   turnNoticeCanvas: {fileID: 4281131579842149296}
   turnNoticeText: {fileID: 7327989296045846184}
   turnNoticeElements:
@@ -2576,7 +2583,6 @@ MonoBehaviour:
   abilityImageTransforms:
   - {fileID: 0}
   abilityFeedback: {fileID: 607596848514330690}
-  duplicateVisual: {fileID: 5250056226604190627}
   abilityInSound: {fileID: 8300000, guid: f2a14880c4289f24baa7eebc3649b91d, type: 3}
   hitSound: {fileID: 8300000, guid: cae0f46c9249b3340b57732f8d960f8a, type: 3}
   enemyUIElementsToShake:
@@ -2585,7 +2591,6 @@ MonoBehaviour:
   shakeIntensity: 15
   shakeDuration: 0.3
   turnManager: {fileID: 2451036635141972937}
-  gameOverScreenDelay: 2
 --- !u!114 &7854191209995028461
 MonoBehaviour:
   m_ObjectHideFlags: 0
