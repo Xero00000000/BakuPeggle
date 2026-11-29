@@ -212,11 +212,12 @@ MonoBehaviour:
   squashDuration: 1.5
   wobbles: 1
   minImpactSpeed: 2
-  fullImpactSpeed: 12
+  fullImpactSpeed: 20
   squashCooldown: 0.05
   keepColliderSize: 1
+  minSquashStrength: 0.5
   squashOnPegs: 1
-  pegSquashMultiplier: 0.7
+  pegSquashMultiplier: 0.9
   shrinkDuration: 0.25
   shrinkCurve:
     serializedVersion: 2
