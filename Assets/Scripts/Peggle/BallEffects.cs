@@ -52,6 +52,8 @@ public class BallEffects : MonoBehaviour
     [SerializeField] private float squashCooldown = 0.05f;
     [Tooltip("Keeps the physics collider the same size while the visual squashes.")]
     [SerializeField] private bool keepColliderSize = true;
+    [Tooltip("Squash strength for the slowest hits (0.35 = 35% of full). Every hit always plays the animation.")]
+    [SerializeField, Range(0f, 1f)] private float minSquashStrength = 0.35f;
 
     [Header("Peg bounce squash")]
     [SerializeField] private bool squashOnPegs = true;
@@ -119,7 +121,7 @@ public class BallEffects : MonoBehaviour
         if (squashOnPegs && IsPeg(collision.collider))
         {
             Vector2 pegNormal = collision.contactCount > 0 ? collision.GetContact(0).normal : Vector2.up;
-            TrySquash(collision.relativeVelocity.magnitude, pegNormal, pegSquashMultiplier);
+            TrySquash(collision.relativeVelocity.magnitude, pegNormal, pegSquashMultiplier, false);
             return;
         }
 
@@ -212,13 +214,17 @@ public class BallEffects : MonoBehaviour
     }
 
     // ---------- Squash and stretch ----------
-    private void TrySquash(float impactSpeed, Vector2 worldNormal, float amountMultiplier = 1f)
+    private void TrySquash(float impactSpeed, Vector2 worldNormal, float amountMultiplier = 1f, bool useCooldown = true)
     {
-        if (impactSpeed < minImpactSpeed) return;
-        if (Time.time - lastSquashTime < squashCooldown) return;
-        lastSquashTime = Time.time;
+        if (useCooldown)
+        {
+            if (Time.time - lastSquashTime < squashCooldown) return;
+            lastSquashTime = Time.time;
+        }
 
-        float strength = Mathf.Lerp(0.35f, 1f, Mathf.InverseLerp(minImpactSpeed, fullImpactSpeed, impactSpeed));
+        // Always plays. Speed only changes how strong it is:
+        // at or below Min Impact Speed -> Min Squash Strength, at or above Full Impact Speed -> 1
+        float strength = Mathf.Lerp(minSquashStrength, 1f, Mathf.InverseLerp(minImpactSpeed, fullImpactSpeed, impactSpeed));
 
         // The ball spins, so work out the wall direction in the ball's own axes
         Vector3 local = transform.InverseTransformDirection(new Vector3(worldNormal.x, worldNormal.y, 0f));
