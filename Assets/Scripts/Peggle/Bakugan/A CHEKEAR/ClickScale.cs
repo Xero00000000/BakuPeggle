@@ -12,6 +12,10 @@ public class ResizableItem : MonoBehaviour, IPointerClickHandler
     [Header("Referencias")]
     [SerializeField] private ItemManager manager;
 
+    [Header("Configuración de Tamaño Normal")]
+    [SerializeField] private float normalScaleXZ = 0.43666f;
+    [SerializeField] private float normalScaleY = 0.1553f;
+
     [Header("Configuración de Tamaño Personalizado")]
     [SerializeField] private float desireScaleXZ = 1.25f;
     [SerializeField] private float desireScaleY = 1.25f;
@@ -23,7 +27,9 @@ public class ResizableItem : MonoBehaviour, IPointerClickHandler
 
     void Start()
     {
-        normalScale = transform.localScale;
+        // Same unselected size on every item, independent of the object's current Scale
+        normalScale = new Vector3(normalScaleXZ, normalScaleY, transform.localScale.z);
+        transform.localScale = normalScale;
 
         // Si está marcado como default grande, arranca directamente con el tamaño deseado
         if (isDefaultLarge)
@@ -47,6 +53,7 @@ public class ResizableItem : MonoBehaviour, IPointerClickHandler
     {
         transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.deltaTime * scaleSpeed);
     }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (manager != null)
@@ -54,6 +61,7 @@ public class ResizableItem : MonoBehaviour, IPointerClickHandler
             manager.SelectOnlyThis(this);
         }
     }
+
     public void MakeLarge()
     {
         if (!isSelected)
