@@ -84,9 +84,12 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private int levelNumber = 1;
 
     [Header("Safety")]
-    [Tooltip("If a turn takes longer than this after the player shoots, it is forced to end. 0 = disabled.")]
-    [SerializeField] private float turnTimeout = 20f;
-    private float player1ShotTime;
+    [Tooltip("Seconds after a ball leaves the play area before the turn is cancelled and replayed.")]
+    [SerializeField] private float outOfBoundsGrace = 1f;
+    private bool ballOutOfBounds;
+    private float outOfBoundsTime;
+    private int chargeGainedThisTurn;
+    private Coroutine enemyRoutine;
 
     private int pointsToActivate => currentAbility switch
     {
@@ -181,16 +184,11 @@ public class TurnManager : MonoBehaviour
     {
         if (isGameOver || isEndingTurn) return;
 
-        if (turnTimeout > 0f && player1Shot && Time.time - player1ShotTime > turnTimeout)
+        // Fail-safe: a ball left the play area and the turn still hasn't ended on its own
+        if (ballOutOfBounds && Time.time - outOfBoundsTime >= outOfBoundsGrace)
         {
-            Debug.LogWarning("[TurnManager] Turn timed out, forcing it to end.");
-            player2Shot = true;
-            ball1Destroyed = true;
-            ball2Destroyed = true;
-            enemyShooting = false;
-            StopAllCoroutines();
-            Time.timeScale = 1f;
-            isAbilityOn = false;
+            CancelTurn();
+            return;
         }
 
         if (player1Shot && player2Shot && ball1Destroyed && ball2Destroyed)
@@ -206,6 +204,37 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    // Called by OutOfBoundsArea when a ball leaves the play area
+    public void BallOutOfBounds(Component sender)
+    {
+        if (isGameOver || isEndingTurn || ballOutOfBounds || !player1Shot) return;
+
+        ballOutOfBounds = true;
+        outOfBoundsTime = Time.time;
+    }
+
+    // Fail-safe: cancels the current turn so neither side gets damage, then starts a fresh one.
+    private void CancelTurn()
+    {
+        Debug.LogWarning("[TurnManager] A ball went out of bounds, cancelling the turn.");
+
+        // Stop only the enemy shot, not every coroutine
+        if (enemyRoutine != null)
+        {
+            StopCoroutine(enemyRoutine);
+            enemyRoutine = null;
+        }
+
+        // Remove every ball so none leaks into the next turn
+        foreach (var ball in FindObjectsByType<BallComboGlow>(FindObjectsSortMode.None))
+            Destroy(ball.gameObject);
+
+        // Take back the ability charge earned during the cancelled turn
+        abilityCharge = Mathf.Max(0, abilityCharge - chargeGainedThisTurn);
+
+        ResetTurn(); // zeroes damage, flags, maxBalls, and raises the new-turn event
+    }
+
     private void ResetTurn()
     {
         player1Shot = false;
@@ -214,6 +243,9 @@ public class TurnManager : MonoBehaviour
         ball2Destroyed = false;
         isEndingTurn = false;
         enemyShooting = false;
+        ballOutOfBounds = false;
+        chargeGainedThisTurn = 0;
+        enemyRoutine = null;
 
         maxBalls = 1;   // Duplicate uses are per shot, so they refill every turn
         currentBallsDestroyed = 0;
@@ -276,7 +308,6 @@ public class TurnManager : MonoBehaviour
         if (which == 1)
         {
             player1Shot = true;
-            player1ShotTime = Time.time;
         }
         ShootEnemyBall();
     }
@@ -320,6 +351,7 @@ public class TurnManager : MonoBehaviour
         {
             player2DamageToTake += points;
             abilityCharge += charge;
+            chargeGainedThisTurn += charge;
         }
         else
         {
@@ -331,7 +363,7 @@ public class TurnManager : MonoBehaviour
     {
         if (isGameOver || isAbilityOn || ignoreShootThisFrame) return;
 
-        StartCoroutine(EnemyShootRoutine());
+        enemyRoutine = StartCoroutine(EnemyShootRoutine());
     }
 
     private IEnumerator EnemyShootRoutine()

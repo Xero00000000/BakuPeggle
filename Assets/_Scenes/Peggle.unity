@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: scenesToUnload.Array.data[0].m_SceneAsset
       value: 
       objectReference: {fileID: 102900000, guid: 31ca601e513bd664c8f6306fdc234e91, type: 3}
+    - target: {fileID: 2860539935878195012, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2936381003508478373, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1147,6 +1151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7751897284842799654, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+    - {fileID: 5901973921214478006, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
     m_RemovedGameObjects:
     - {fileID: 516886190730834927, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
     - {fileID: 2992429768606772240, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
