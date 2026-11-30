@@ -58,6 +58,8 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private int healEffectValue = 150;
 
     [SerializeField] private int multiplyCost = 150;
+    [Tooltip("How many times Duplicate can be used per shot. 2 uses = up to 3 balls.")]
+    [SerializeField, Min(0)] private int maxDuplicateUses = 2;
 
     [SerializeField] private int refreshCost = 300;
     [SerializeField] private BoxCollider refreshArea;
@@ -74,8 +76,6 @@ public class TurnManager : MonoBehaviour
     [Tooltip("Ability charge per peg hit")]
     [SerializeField] private int chargePerHit = 15;
     [SerializeField] private float chargeMultiplier = 1f;
-    [Tooltip("Max balls fired per shot (limits the Duplicate ability)")]
-    [SerializeField] private int maxBallsCap = 3;
 
     [Header("Recompensa")]
     [SerializeField] private int winReward = 100;
@@ -99,6 +99,12 @@ public class TurnManager : MonoBehaviour
 
     public int PointsToActivate => pointsToActivate;
     public bool PlayerCanAct => !isGameOver && !isEndingTurn && !isAbilityOn && !player1Shot;
+
+    // False when the selected ability can't be used right now (Duplicate already at its limit).
+    // The UI reads this so the "ready" glow doesn't show for a skill that won't fire.
+    public bool AbilityAvailable => !DuplicateMaxedOut;
+
+    private bool DuplicateMaxedOut => currentAbility == 2 && maxBalls >= 1 + maxDuplicateUses;
 
     public bool IsGameOver => isGameOver;
     public int CurrentAbility => currentAbility;
@@ -193,7 +199,8 @@ public class TurnManager : MonoBehaviour
             EndTurn();
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && !player1Shot && abilityCharge >= pointsToActivate && !isAbilityOn && !ignoreShootThisFrame)
+        if (Input.GetKeyDown(KeyCode.Space) && !player1Shot && abilityCharge >= pointsToActivate
+            && !isAbilityOn && !ignoreShootThisFrame && AbilityAvailable)
         {
             UseAbility();
         }
@@ -208,7 +215,7 @@ public class TurnManager : MonoBehaviour
         isEndingTurn = false;
         enemyShooting = false;
 
-        maxBalls = 1;
+        maxBalls = 1;   // Duplicate uses are per shot, so they refill every turn
         currentBallsDestroyed = 0;
         player1DamageToTake = 0;
         player2DamageToTake = 0;
@@ -286,13 +293,21 @@ public class TurnManager : MonoBehaviour
     // Single source of truth for peg values, also used by PeggleUIManager
     public void GetPegValue(int type, Component sender, out int points, out int charge)
     {
-        // 1 normally, 0.5 on later hits of multi-hit pegs. Not related to the combo.
-        float mult = sender is FeedbackBalls hitPeg ? hitPeg.PointsMultiplier : 1f;
+        // Points: 1 normally, 0.5 on later hits of multi-hit pegs.
+        float pointsMult = 1f;
+        // Charge: reduced for square pegs (first hit) and reduced again on later hits.
+        float chargeMult = 1f;
+
+        if (sender is FeedbackBalls hitPeg)
+        {
+            pointsMult = hitPeg.PointsMultiplier;
+            chargeMult = hitPeg.ChargeMultiplier;
+        }
 
         float match = BallMatchesPeg(type) ? matchMultiplier : 1f;
 
-        points = Mathf.RoundToInt(pointsPerHit * mult * match);
-        charge = Mathf.RoundToInt(chargePerHit * mult * chargeMultiplier);
+        points = Mathf.RoundToInt(pointsPerHit * pointsMult * match);
+        charge = Mathf.RoundToInt(chargePerHit * chargeMult * chargeMultiplier);
     }
 
     public void AddPoints(Component sender, bool player, int type)
@@ -431,6 +446,9 @@ public class TurnManager : MonoBehaviour
 
     private void UseAbility()
     {
+        // Safety net: never spend charge on a skill that can't do anything
+        if (!AbilityAvailable) return;
+
         isAbilityOn = true;
         abilityCharge -= pointsToActivate;
 
@@ -438,7 +456,7 @@ public class TurnManager : MonoBehaviour
         {
             case 0: player2CurrentHP -= effectValue; break;
             case 1: player1CurrentHP = Mathf.Min(player1MaxHP, player1CurrentHP + effectValue); break;
-            case 2: maxBalls = Mathf.Min(maxBalls + 1, maxBallsCap); break;
+            case 2: maxBalls++; break;   // the AbilityAvailable check above guarantees we're under the limit
             case 3:
                 for (int i = 0; i < refreshNumber; i++)
                 {

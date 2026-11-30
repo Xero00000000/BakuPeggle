@@ -174,7 +174,7 @@ public class PeggleUIManager : MonoBehaviour
         if (abilityBar != null)
             abilityBar.color = Color.Lerp(abilityBar.color, barTargetColor, Time.unscaledDeltaTime * barFadeSpeed);
 
-        bool canUse = turnManager != null && turnManager.PlayerCanAct
+        bool canUse = turnManager != null && turnManager.PlayerCanAct && turnManager.AbilityAvailable
                       && abilityCharge >= turnManager.PointsToActivate;
         int abilityIndex = turnManager != null ? turnManager.CurrentAbility : 0;
 
@@ -632,11 +632,12 @@ public class PeggleUIManager : MonoBehaviour
     {
         int required = turnManager != null ? turnManager.PointsToActivate : int.MaxValue;
         bool hasCharge = abilityCharge >= required;
-        bool canUse = hasCharge && turnManager != null && turnManager.PlayerCanAct;
+        bool canUse = hasCharge && turnManager != null && turnManager.PlayerCanAct && turnManager.AbilityAvailable;
 
-        // Default color while charging, the ball's color (lightened) once the ability can be used
+        // Default color while charging, the ball's color (lightened) once the ability can be used.
+        // A blocked skill (Duplicate at its limit) keeps the default color.
         barNormalColor = abilityBarDefaultColor;
-        barTargetColor = hasCharge
+        barTargetColor = (hasCharge && (turnManager == null || turnManager.AbilityAvailable))
             ? Color.Lerp(GetAbilityColor(), Color.white, lightenAmount)
             : abilityBarDefaultColor;
 

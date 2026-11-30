@@ -10,6 +10,13 @@ public class FeedbackBalls : MonoBehaviour
 {
     [SerializeField] private bool playerPeg;
 
+    // Lets PegGroup change the side of every child peg at once
+    public bool PlayerPeg
+    {
+        get => playerPeg;
+        set => playerPeg = value;
+    }
+
     [SerializeField] private Renderer pegRenderer;
     private Collider2D pegCollider;
     [SerializeField] private Image image;
@@ -26,8 +33,13 @@ public class FeedbackBalls : MonoBehaviour
     [SerializeField, Min(1)] private int hitsToBreak = 1;
     [Tooltip("Points and charge multiplier for every hit after the first (0.5 = half).")]
     [SerializeField, Range(0f, 1f)] private float laterHitPointsMultiplier = 0.5f;
+    [Tooltip("Points on the FIRST hit of a multi-hit (square) peg, relative to a regular peg. 0.5 = half (10 instead of 20). Later hits are multiplied again by Later Hit Points Multiplier.")]
+    [SerializeField, Range(0f, 1f)] private float multiHitPointsMultiplier = 0.5f;
     [Tooltip("Ignores repeated contacts from the same bounce, so one touch can't count as two hits.")]
     [SerializeField] private float hitCooldown = 0.1f;
+
+    [Tooltip("Ability charge on the FIRST hit of a multi-hit (square) peg, relative to a regular peg. Later hits are multiplied again by Later Hit Points Multiplier.")]
+    [SerializeField, Range(0f, 1f)] private float multiHitChargeMultiplier = 0.5f;
 
     [Header("Lit (after the first hit of a multi-hit peg)")]
     [Tooltip("Brightness multiplier of the lit color (hue and saturation stay the same).")]
@@ -38,6 +50,7 @@ public class FeedbackBalls : MonoBehaviour
     private int hitsTaken = 0;
     private float lastHitTime = -10f;
     private float pointsMultiplier = 1f;
+    private float chargeMultiplier = 1f;
     private bool isBreaking = false;
 
     private static readonly List<FeedbackBalls> pendingSpawn = new List<FeedbackBalls>();
@@ -46,6 +59,8 @@ public class FeedbackBalls : MonoBehaviour
 
     // Read by the managers when the points event is raised
     public float PointsMultiplier => pointsMultiplier;
+    // Read by the ability manager (TurnManager) for ability charge
+    public float ChargeMultiplier => chargeMultiplier;
 
     [Header("Efecto de VFX")]
     [Tooltip("Asigna aquí un Prefab que contenga un componente VisualEffect.")]
@@ -204,7 +219,12 @@ public class FeedbackBalls : MonoBehaviour
 
         hitsTaken++;
         bool finalHit = hitsTaken >= hitsToBreak;
-        pointsMultiplier = hitsTaken == 1 ? 1f : laterHitPointsMultiplier;
+        float firstHitPoints = hitsToBreak > 1 ? multiHitPointsMultiplier : 1f;
+        pointsMultiplier = hitsTaken == 1 ? firstHitPoints : firstHitPoints * laterHitPointsMultiplier;
+
+        // Ability charge: square pegs give less on the first hit, and less again on later hits
+        float baseCharge = hitsToBreak > 1 ? multiHitChargeMultiplier : 1f;
+        chargeMultiplier = hitsTaken == 1 ? baseCharge : baseCharge * laterHitPointsMultiplier;
 
         UpdateComboState();   // before the event, so the UI reads the current streak
 

@@ -48,8 +48,10 @@ public class ShopCanvas : MonoBehaviour
     private CameraState currentState = CameraState.Origin;
     private Vector3 oriPosition;
     private Quaternion oriRotation;
+    private bool hasOrigin;   // true while the saved origin is valid (from first click until the camera is back home)
     private float bobbingTimer;
     private Coroutine transitionCoroutine;
+    private Coroutine exitCoroutine;
     private Vector3 holdPosition;
 
     void Start()
@@ -95,8 +97,14 @@ public class ShopCanvas : MonoBehaviour
 
         if (currentState == CameraState.Origin)
         {
-            oriPosition = mainCamera.transform.position;
-            oriRotation = mainCamera.transform.rotation;
+            // Only save the origin if we don't already have one.
+            // Clicking again mid-return must NOT overwrite it with the half-turned pose.
+            if (!hasOrigin)
+            {
+                oriPosition = mainCamera.transform.position;
+                oriRotation = mainCamera.transform.rotation;
+                hasOrigin = true;
+            }
             bobbingTimer = 0f;
 
             ChangeState(targetStep1 != null ? CameraState.Step1_Target : CameraState.Step2_Canvas);
@@ -149,6 +157,7 @@ public class ShopCanvas : MonoBehaviour
             Quaternion.Angle(mainCamera.transform.rotation, oriRotation) < 0.5f)
         {
             mainCamera.transform.SetPositionAndRotation(oriPosition, oriRotation);
+            hasOrigin = false;   // next click will save a fresh origin
             CameraLock.Release(this);
         }
     }
@@ -171,7 +180,7 @@ public class ShopCanvas : MonoBehaviour
 
         if (currentState == CameraState.Step2_Canvas)
         {
-            if (targetStep1 != null) StartCoroutine(ExitSequence());
+            if (targetStep1 != null) exitCoroutine = StartCoroutine(ExitSequence());
             else ChangeState(CameraState.Origin);
         }
         else if (currentState == CameraState.Step1_Target)
@@ -189,6 +198,7 @@ public class ShopCanvas : MonoBehaviour
 
         ChangeState(CameraState.Origin);            // 2) travel back to where the camera started
         exiting = false;
+        exitCoroutine = null;
     }
 
     void TriggerShaderTransition()

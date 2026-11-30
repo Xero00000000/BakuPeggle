@@ -54,6 +54,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6609646477590145754}
+  - component: {fileID: 7492642298724759445}
   m_Layer: 0
   m_Name: Pegs
   m_TagString: Untagged
@@ -121,6 +122,20 @@ Transform:
   - {fileID: 8090207847448205408}
   m_Father: {fileID: 3393342066593057294}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7492642298724759445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516886190730834927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46062d9d4f244743bbea02179e0c220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arePlayerPegs: 1
+  includeInactive: 1
 --- !u!1 &859916291256125766
 GameObject:
   m_ObjectHideFlags: 0
@@ -955,6 +970,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5720939687703078416}
+  - component: {fileID: 1632318566155634166}
   m_Layer: 0
   m_Name: Pegs
   m_TagString: Untagged
@@ -1020,6 +1036,20 @@ Transform:
   - {fileID: 8350345020771095308}
   m_Father: {fileID: 6496236922198659846}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1632318566155634166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3147404905942704944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46062d9d4f244743bbea02179e0c220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arePlayerPegs: 0
+  includeInactive: 1
 --- !u!1 &3439818172182355278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1687,7 +1717,7 @@ MonoBehaviour:
   refreshArea: {fileID: 4937823510322406117}
   pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
   refreshNumber: 5
-  pointsPerHit: 20
+  pointsPerHit: 10
   matchMultiplier: 2
   abilityToPegType: 00000000010000000200000001000000
   chargePerHit: 15
@@ -4350,6 +4380,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg (2)
@@ -5479,6 +5513,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg (5)
@@ -6577,6 +6615,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg
@@ -7448,6 +7490,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg (9)
@@ -7779,6 +7825,10 @@ PrefabInstance:
     - target: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3096320522423016841, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: move
@@ -9199,6 +9249,10 @@ PrefabInstance:
     - target: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
@@ -11059,6 +11113,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg (8)
@@ -11391,6 +11449,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
       value: Square peg (1)
@@ -11636,6 +11698,10 @@ PrefabInstance:
     - target: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
@@ -12476,6 +12542,10 @@ PrefabInstance:
     - target: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060118067248975097, guid: 345f3646c3846f34299255f682d40785, type: 3}
+      propertyPath: playerPeg
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
       propertyPath: m_Name
