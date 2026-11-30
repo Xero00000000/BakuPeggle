@@ -1243,6 +1243,7 @@ GameObject:
   - component: {fileID: 383165673}
   - component: {fileID: 383165672}
   - component: {fileID: 383165675}
+  - component: {fileID: 383165676}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -1313,7 +1314,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 383165673}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 383165676}
+        m_TargetAssemblyTypeName: QuitButton, Assembly-CSharp
+        m_MethodName: QuitGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &383165673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1367,6 +1380,18 @@ MonoBehaviour:
   growAmount: 0.2
   speed: 10
   targetScale: {x: 1.15, y: 1.1, z: 1.15}
+--- !u!114 &383165676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383165670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d265b9706835d43458dc7efa25d3dae5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &406449736
 PrefabInstance:
   m_ObjectHideFlags: 0
