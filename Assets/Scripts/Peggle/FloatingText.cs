@@ -28,6 +28,12 @@ public class FloatingText : MonoBehaviour
     [Tooltip("Right edge of the screen (0 to 1) that the RIGHT EDGE of the text can't go past.")]
     [SerializeField, Range(0.5f, 1f)] private float maxViewportX = 0.97f;
 
+    [Header("Visibilidad (sobre pegs y paredes)")]
+    [Tooltip("How far the text is pushed toward the camera so it clears pegs and walls. Make it bigger than how far the walls/pegs stick out toward the camera.")]
+    [SerializeField] private float towardCameraOffset = 2f;
+    [Tooltip("Added to the text's base sorting order so it also wins against sprites and other transparent objects.")]
+    [SerializeField] private int sortingOrderBoost = 100;
+
     private float timeLeft;
     private Color mainColor = Color.white;
     private int baseSortingOrder;
@@ -80,6 +86,14 @@ public class FloatingText : MonoBehaviour
         // PeggleUIManager sets the position before calling Setup
         basePos = transform.position;
 
+        // Push the text toward the camera so it isn't depth-tested away by pegs and walls
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            basePos -= cam.transform.forward * towardCameraOffset;
+            transform.position = basePos;
+        }
+
         if (!sortingCaptured && textMesh != null)
         {
             baseSortingOrder = textMesh.sortingOrder;
@@ -90,7 +104,7 @@ public class FloatingText : MonoBehaviour
         {
             textMesh.text = text;
             textMesh.color = color;
-            textMesh.sortingOrder = baseSortingOrder + 1;
+            textMesh.sortingOrder = baseSortingOrder + sortingOrderBoost;
             ApplyGlow(boost, color);
             textMesh.ForceMeshUpdate();   // so the bounds match the new text right away
         }
@@ -106,7 +120,7 @@ public class FloatingText : MonoBehaviour
                 shadowTextMesh.alignment = textMesh.alignment;
                 shadowTextMesh.fontStyle = textMesh.fontStyle;
                 shadowTextMesh.sortingLayerID = textMesh.sortingLayerID;
-                shadowTextMesh.sortingOrder = baseSortingOrder;
+                shadowTextMesh.sortingOrder = baseSortingOrder + sortingOrderBoost - 1;
             }
         }
 
