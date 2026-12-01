@@ -4693,9 +4693,17 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 370008350868251994, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.6
+      objectReference: {fileID: 0}
     - target: {fileID: 521981411321984658, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.1553
+      objectReference: {fileID: 0}
+    - target: {fileID: 521981411321984658, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -9.9
       objectReference: {fileID: 0}
     - target: {fileID: 1310102725407651504, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -4725,9 +4733,17 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7784642903303431019}
+    - target: {fileID: 4598060076639616175, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5214148332352647836, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.1553
+      objectReference: {fileID: 0}
+    - target: {fileID: 5214148332352647836, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 20.68
       objectReference: {fileID: 0}
     - target: {fileID: 5687711461561628526, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: desireScaleY
