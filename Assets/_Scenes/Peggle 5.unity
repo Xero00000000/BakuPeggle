@@ -5166,6 +5166,85 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
   m_PrefabInstance: {fileID: 2123353649}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &793273551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 793273552}
+  - component: {fileID: 793273553}
+  - component: {fileID: 793273554}
+  m_Layer: 0
+  m_Name: AutoRefreshArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &793273552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793273551}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10, y: -0.22000003, z: 25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8227344975796769972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &793273553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793273551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38567bba1387d194b865e27da2ebad84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dimensions: {x: 18.5, y: 22.5, z: 8}
+  pegCount: 0
+  refreshTreshold: 15
+  pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
+  refreshNumber: 15
+  playerRefresh: 1
+--- !u!114 &793273554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793273551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbffb74c45f199f45931c36b0568562e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _eventChannel: {fileID: 11400000, guid: 35149c0842fb421409f750e1e63a9451, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 793273553}
+        m_TargetAssemblyTypeName: AutoRefresh, Assembly-CSharp
+        m_MethodName: DoAutoRefresh
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &793477012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 889142823769953118, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
@@ -11355,7 +11434,7 @@ Transform:
   m_GameObject: {fileID: 1783192663}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -231.09998, y: -4.099975, z: 14}
+  m_LocalPosition: {x: -231.09998, y: -4.099975, z: 13}
   m_LocalScale: {x: 423.621, y: 2459.2002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34310,6 +34389,7 @@ Transform:
   - {fileID: 990136476344199188}
   - {fileID: 3393342067478502219}
   - {fileID: 6496236921884557891}
+  - {fileID: 793273552}
   - {fileID: 2487584238454175336}
   - {fileID: 8461053942289970883}
   - {fileID: 2893698705634662784}
