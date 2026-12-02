@@ -32,6 +32,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Scenes/Peggle 3.unity
     guid: e56cb1cee68c1fc4288ed32627e922ef
+  - enabled: 1
+    path: Assets/_Scenes/Peggle 4.unity
+    guid: c54ec6b42eaf7a3419892b86da4f1e2f
+  - enabled: 1
+    path: Assets/_Scenes/Peggle 5.unity
+    guid: aaef7a8fe7b444c4581f4162ecb5a077
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
