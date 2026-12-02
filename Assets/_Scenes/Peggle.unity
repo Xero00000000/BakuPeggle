@@ -1029,6 +1029,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 782642908068733501, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 36.8
+      objectReference: {fileID: 0}
     - target: {fileID: 797051868014371439, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_text
       value: Continue
@@ -1104,6 +1108,14 @@ PrefabInstance:
     - target: {fileID: 5362707608668237489, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6085878304222033388, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8625
+      objectReference: {fileID: 0}
+    - target: {fileID: 6085878304222033388, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2.2
       objectReference: {fileID: 0}
     - target: {fileID: 7085785953657546456, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive

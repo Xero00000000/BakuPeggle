@@ -468,7 +468,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 180745112954971360, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_text
-      value: CONTINUE
+      value: Continue
+      objectReference: {fileID: 0}
+    - target: {fileID: 180745112954971360, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_margin.y
+      value: 7.5094075
+      objectReference: {fileID: 0}
+    - target: {fileID: 238991357118850226, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 36.5
       objectReference: {fileID: 0}
     - target: {fileID: 301806229466988510, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -577,6 +585,10 @@ PrefabInstance:
     - target: {fileID: 6635571589141438740, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_Name
       value: CANVAS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771429054872974179, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.825
       objectReference: {fileID: 0}
     - target: {fileID: 6983351912679873063, guid: 4da5c50d52a55c1418e9530ca82e724b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -1483,13 +1495,19 @@ MonoBehaviour:
   healCost: 300
   healEffectValue: 150
   multiplyCost: 150
+  maxDuplicateUses: 2
   refreshCost: 300
   refreshArea: {fileID: 436201798}
   pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
   refreshNumber: 5
+  pointsPerHit: 20
+  matchMultiplier: 2
+  abilityToPegType: 000000000100000002000000ffffffff
+  chargePerHit: 15
+  chargeMultiplier: 1
   winReward: 100
   levelNumber: 2
-  turnTimeout: 20
+  outOfBoundsGrace: 1
   abilityCharge: 0
   player1MaxHP: 1000
   player2MaxHP: 1000
@@ -3369,6 +3387,7 @@ MonoBehaviour:
   - {fileID: 487040631}
   bounceScale: 1.25
   animSpeed: 6
+  duplicateVisual: {fileID: 0}
   abilityBar: {fileID: 487040630}
   abilityBarColors:
   - {r: 0.8313726, g: 0, b: 0, a: 1}
@@ -3385,6 +3404,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 1249131719}
   winCanvas: {fileID: 487040625}
   loseCanvas: {fileID: 487040624}
+  gameOverScreenDelay: 1
   player1PointsCanvas: {fileID: 0}
   player1PointsText: {fileID: 0}
   player2PointsCanvas: {fileID: 0}
@@ -3402,7 +3422,6 @@ MonoBehaviour:
   flyEndScale: 0.25
   playerBoardArea: {fileID: 759005236}
   enemyBoardArea: {fileID: 1958041934}
-  abilityToPegType: 00000000010000000200000001000000
   turnNoticeCanvas: {fileID: 407934543}
   turnNoticeText: {fileID: 407934542}
   turnNoticeElements:
@@ -5927,6 +5946,7 @@ MonoBehaviour:
   cutInImages:
   - {fileID: 0}
   artBaseHue: 0
+  outlineImages: []
   enemyUI:
   - {fileID: 994595961}
 --- !u!4 &1573947644
