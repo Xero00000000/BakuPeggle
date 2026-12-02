@@ -11829,6 +11829,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 36.4
       objectReference: {fileID: 0}
+    - target: {fileID: 797051868014371439, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_text
+      value: Continue
+      objectReference: {fileID: 0}
     - target: {fileID: 1077762548231531414, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.16
@@ -11857,6 +11861,14 @@ PrefabInstance:
       propertyPath: pointsPerHit
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 2731350020881285913, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: scenesToLoad.Array.data[0].m_SceneName
+      value: Peggle 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2731350020881285913, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: scenesToLoad.Array.data[0].m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: c54ec6b42eaf7a3419892b86da4f1e2f, type: 3}
     - target: {fileID: 3207709816328160153, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: move
       value: 1
@@ -11867,7 +11879,7 @@ PrefabInstance:
       objectReference: {fileID: 3010533293984755256}
     - target: {fileID: 3909695727543859744, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3974974371415399777, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_Name
@@ -11935,7 +11947,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7085785953657546456, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7327812202529187516, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_LocalScale.x
