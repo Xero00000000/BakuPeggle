@@ -973,8 +973,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   volumeSlider: {fileID: 1960335678}
-  defaultReturnScene: Shopping
-  previewAudioSource: {fileID: 0}
 --- !u!4 &1324772147
 Transform:
   m_ObjectHideFlags: 0

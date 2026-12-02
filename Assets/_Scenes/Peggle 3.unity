@@ -9968,7 +9968,7 @@ MonoBehaviour:
   - {fileID: 3010533293984755253}
   - {fileID: 3010533293984755252}
   buttonObjects:
-  - {fileID: 3010533293984755251}
+  - {fileID: 0}
   - {fileID: 3010533293984755250}
   delayBeforeTitle: 0.2
   titleSlideDuration: 0.5
@@ -11813,6 +11813,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 467642139368304946, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: _Test1.m_SceneAsset
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 467642139368304946, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: _Test2.m_SceneAsset
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 467642139368304946, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: _Test3.m_SceneAsset
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 607596848514330690, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: outlineImages.Array.size
       value: 3
@@ -11867,7 +11879,7 @@ PrefabInstance:
       objectReference: {fileID: 3010533293984755256}
     - target: {fileID: 3909695727543859744, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3974974371415399777, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_Name
@@ -11913,6 +11925,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 24.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5781056479522959115, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 6146546243773439451, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: move
       value: 1
@@ -11935,7 +11951,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7085785953657546456, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7327812202529187516, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_LocalScale.x
@@ -12299,11 +12315,6 @@ GameObject:
 --- !u!1 &3010533293984755250 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7514556150347254373, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
-  m_PrefabInstance: {fileID: 3010533293984755248}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &3010533293984755251 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8772001172286192095, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
   m_PrefabInstance: {fileID: 3010533293984755248}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &3010533293984755252 stripped
