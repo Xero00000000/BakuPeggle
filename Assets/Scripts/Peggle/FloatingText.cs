@@ -194,4 +194,4 @@ public class FloatingText : MonoBehaviour
         // After Update has set position and scale for this frame
         ClampToPlayArea();
     }
-}
+}   

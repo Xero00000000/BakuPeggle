@@ -10968,7 +10968,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!222 &1417172511
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -11099,7 +11098,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!114 &1442478340
 MonoBehaviour:
   m_ObjectHideFlags: 0

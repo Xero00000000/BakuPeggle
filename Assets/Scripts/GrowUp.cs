@@ -4,12 +4,12 @@ using UnityEngine.EventSystems;
 public class GrowUp : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Crecimiento")]
-    [SerializeField] private float growAmount = 0.2f;
+    [Tooltip("0.1 = grows 10% of its original size")]
+    [SerializeField] private float growAmount = 0.1f;
     [SerializeField] private float speed = 10f;
 
-    [Header("Tamaño")]
-    [SerializeField] private Vector3 targetScale;
     private Vector3 initialScale;
+    private Vector3 targetScale;
 
     private void Awake()
     {
@@ -27,10 +27,12 @@ public class GrowUp : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.unscaledDeltaTime * speed);
     }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        targetScale = initialScale + new Vector3(growAmount, growAmount, growAmount);
+        targetScale = initialScale * (1f + growAmount);
     }
+
     public void OnPointerExit(PointerEventData eventData)
     {
         targetScale = initialScale;

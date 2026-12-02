@@ -1189,9 +1189,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &447383054588095713
 GameObject:
   m_ObjectHideFlags: 0
@@ -1328,6 +1327,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &472921343309445979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 393198724265845260}
+  - component: {fileID: 661060746278063970}
+  - component: {fileID: 3345180004760137854}
+  m_Layer: 5
+  m_Name: NotchCover (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &393198724265845260
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472921343309445979}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 201}
+  m_LocalScale: {x: 0.90001, y: 0.7875, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6538893996219851401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 7.399994, y: -11.6}
+  m_SizeDelta: {x: 125, y: 35}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &661060746278063970
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472921343309445979}
+  m_CullTransparentMesh: 1
+--- !u!114 &3345180004760137854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472921343309445979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.42
 --- !u!1 &539023510729915876
 GameObject:
   m_ObjectHideFlags: 0
@@ -1905,7 +1979,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &814849378357300530
 GameObject:
   m_ObjectHideFlags: 0
@@ -1999,7 +2072,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!114 &7223731740884080624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2615,9 +2687,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &1268156425972456371
 GameObject:
   m_ObjectHideFlags: 0
@@ -2993,7 +3064,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!114 &6336299078894938078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3947,9 +4017,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &2310487738514731160
 GameObject:
   m_ObjectHideFlags: 0
@@ -7416,9 +7485,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &4030432680664405955
 GameObject:
   m_ObjectHideFlags: 0
@@ -7745,7 +7813,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Padding: {x: 15, y: 0, z: 0, w: 0}
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
 --- !u!1 &4130083883268185185
 GameObject:
@@ -8017,7 +8085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 0.46226418, g: 0.46226418, b: 0.46226418, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -8477,9 +8545,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &4541930766017004204
 GameObject:
   m_ObjectHideFlags: 0
@@ -9675,9 +9742,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &5284087180747055575
 GameObject:
   m_ObjectHideFlags: 0
@@ -10098,9 +10164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &5437854486970703639
 GameObject:
   m_ObjectHideFlags: 0
@@ -12164,7 +12229,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &6552461998796926132
 GameObject:
   m_ObjectHideFlags: 0
@@ -12780,7 +12844,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &6671222989980178489
 GameObject:
   m_ObjectHideFlags: 0
@@ -13014,9 +13077,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.3
+  growAmount: 0.1
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &6720661124510516567
 GameObject:
   m_ObjectHideFlags: 0
@@ -15661,7 +15723,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   growAmount: 0.2
   speed: 10
-  targetScale: {x: 0, y: 0, z: 0}
 --- !u!1 &8324610078503499515
 GameObject:
   m_ObjectHideFlags: 0
@@ -15901,6 +15962,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7352346814184432043}
+  - {fileID: 393198724265845260}
   m_Father: {fileID: 7624131345242989657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}

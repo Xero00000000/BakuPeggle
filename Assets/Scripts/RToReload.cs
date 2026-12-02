@@ -1,51 +1,28 @@
 using UnityEngine;
-using System.Collections;
-using UnityEngine.SceneManagement;
 
 public class RToReload : MonoBehaviour
 {
-    [Header("Escenas a Recargar")]
+    [Header("Scene to reload")]
     [SerializeField] private SceneField peggle;
-    [SerializeField] private SceneField launchers;
-
-    private bool isReloading = false;
+    [SerializeField] private KeyCode reloadKey = KeyCode.R;
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R) && !isReloading)
-        {
-            //StartCoroutine(ReloadScenesRoutine());
-            SceneManager.LoadScene(peggle);
-        }
+        if (Input.GetKeyDown(reloadKey)) Restart();
     }
 
+    // Hook this to the Restart button's OnClick
     public void Restart()
     {
-        //StartCoroutine(ReloadScenesRoutine());
-        SceneManager.LoadScene(peggle);
-    }
+        if (SceneLoadManager.busy) return;   // ignore spam or a transition already running
+        SceneLoadManager.busy = true;
 
-    private IEnumerator ReloadScenesRoutine()
-    {
-        isReloading = true;
+        Debug.Log($"[RToReload] Reloading {peggle.SceneName}");
 
-        AsyncOperation unloadPeggle = SceneManager.UnloadSceneAsync(peggle);
-        //AsyncOperation unloadLaunchers = SceneManager.UnloadSceneAsync(launchers);
-
-        if (unloadPeggle != null)
-            yield return new WaitUntil(() => unloadPeggle.isDone);
-
-        //if (unloadLaunchers != null)
-            //yield return new WaitUntil(() => unloadLaunchers.isDone);
-        AsyncOperation loadPeggle = SceneManager.LoadSceneAsync(peggle, LoadSceneMode.Additive);
-        //AsyncOperation loadLaunchers = SceneManager.LoadSceneAsync(launchers, LoadSceneMode.Additive);
-
-        if (loadPeggle != null)
-            yield return new WaitUntil(() => loadPeggle.isDone);
-
-        //if (loadLaunchers != null)
-            //yield return new WaitUntil(() => loadLaunchers.isDone);
-
-        isReloading = false;
+        // Same runner as the Continue button: loads the new copy first, then unloads the old one
+        var scenes = new[] { peggle };
+        var runner = new GameObject("SceneTransitionRunner");
+        DontDestroyOnLoad(runner);
+        runner.AddComponent<SceneTransitionRunner>().Begin(scenes, scenes);
     }
 }
