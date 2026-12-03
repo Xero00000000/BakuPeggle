@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -59,7 +59,7 @@ public class PeggleUIManager : MonoBehaviour
     [SerializeField] private PlayerHealthUI player1HealthUI;
     [SerializeField] private PlayerHealthUI player2HealthUI;
 
-    [Header("Efecto de DaÒo HLSL (Pantalla Completa)")]
+    [Header("Efecto de Da√±o HLSL (Pantalla Completa)")]
     [SerializeField] private DamageEffectManager damageEffectManager;
 
     [Header("Canvas de Juego (Win/Lose)")]
@@ -83,11 +83,11 @@ public class PeggleUIManager : MonoBehaviour
     private FloatingText activePlayerText;
     private FloatingText activeEnemyText;
 
-    [Header("DaÒo Total (reemplaza los canvas de recuento)")]
+    [Header("Da√±o Total (reemplaza los canvas de recuento)")]
     [SerializeField] private DamageNumber damageNumberPrefab;
     [SerializeField] private Color playerDamageColor = Color.white;   // damage the player deals
     [SerializeField] private Color enemyDamageColor = Color.red;      // damage the player receives
-    [Tooltip("Opcional. Si est· vacÌo se usa el transform del Player Health UI.")]
+    [Tooltip("Opcional. Si est√° vac√≠o se usa el transform del Player Health UI.")]
     [SerializeField] private Transform player1HealthTarget;
     [SerializeField] private Transform player2HealthTarget;
     [SerializeField] private float holdBeforeFly = 0.6f;
@@ -99,7 +99,7 @@ public class PeggleUIManager : MonoBehaviour
     private DamageNumber pendingToPlayer;   // total the enemy deals
     private int arrivalsPending;
 
-    [Header("ConfiguraciÛn de Turnos y Tiempos")]
+    [Header("Configuraci√≥n de Turnos y Tiempos")]
     [SerializeField] private GameObject turnNoticeCanvas;
     [SerializeField] private TextMeshProUGUI turnNoticeText;
     [SerializeField] private List<RectTransform> turnNoticeElements;
@@ -121,7 +121,7 @@ public class PeggleUIManager : MonoBehaviour
     private bool isEndingTurn = false;
 
 
-    [Header("ConfiguraciÛn de Habilidad Especial")]
+    [Header("Configuraci√≥n de Habilidad Especial")]
     [SerializeField] private float abilityInDuration = 0.12f;
     [SerializeField] private float abilityWaitTime = 0.5f;
     [SerializeField] private float abilityWaitToUnfreeze = 0.2f;
@@ -797,6 +797,9 @@ public class PeggleUIManager : MonoBehaviour
             yield return StartCoroutine(ShakeEnemyUI());
             FeedbackBalls.ReleaseSpawnPops(0.02f);
         }
+
+        // NEW: the cut-in is over, so respawned pegs (Refresh) grow back now
+        FeedbackBalls.ReleaseSpawnPops(0.05f);
 
         yield return new WaitForSecondsRealtime(abilityWaitToUnfreeze);
 

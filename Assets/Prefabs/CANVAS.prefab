@@ -11749,6 +11749,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2469263414673624291, guid: 78189568fa7e6854bacc606f838cbf6e, type: 3}
+      propertyPath: m_text
+      value: Cost:100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3606965242581603520, guid: 78189568fa7e6854bacc606f838cbf6e, type: 3}
+      propertyPath: m_text
+      value: Cost:100
+      objectReference: {fileID: 0}
     - target: {fileID: 7835536437258102140, guid: 78189568fa7e6854bacc606f838cbf6e, type: 3}
       propertyPath: m_Name
       value: Bomb

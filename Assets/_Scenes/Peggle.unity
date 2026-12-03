@@ -1130,6 +1130,26 @@ PrefabInstance:
       propertyPath: pointsPerHit
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 2451036635141972937, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: respawnPrefabs.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2451036635141972937, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: respawnPrefabs.Array.data[0].prefab
+      value: 
+      objectReference: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
+    - target: {fileID: 2451036635141972937, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: respawnPrefabs.Array.data[1].prefab
+      value: 
+      objectReference: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
+    - target: {fileID: 2451036635141972937, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: respawnPrefabs.Array.data[0].hitsToBreak
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2451036635141972937, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: respawnPrefabs.Array.data[1].hitsToBreak
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2578212039022712470, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_SortingOrder
       value: 15

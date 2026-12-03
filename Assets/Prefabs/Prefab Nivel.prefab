@@ -1789,10 +1789,12 @@ MonoBehaviour:
   healEffectValue: 150
   multiplyCost: 150
   maxDuplicateUses: 2
-  refreshCost: 300
+  refreshCost: 100
   refreshArea: {fileID: 4937823510322406117}
   pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
   refreshNumber: 5
+  maxRefreshUsesPerTurn: 1
+  refreshPlayerSide: 1
   pointsPerHit: 10
   matchMultiplier: 2
   abilityToPegType: 00000000010000000200000001000000

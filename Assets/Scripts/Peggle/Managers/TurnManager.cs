@@ -1,4 +1,4 @@
-using System.Collections;
+锘縰sing System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -28,29 +28,29 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private bool isPlayer2Turn;
 
     [Header("Selector de Habilidad Activa")]
-    [Tooltip("0 = Da駉 | 1 = Curaci髇 | 2 = Clonar | 3 = Refrescar")]
+    [Tooltip("0 = Da帽o | 1 = Curaci贸n | 2 = Clonar | 3 = Refrescar")]
     [SerializeField] private int currentAbility;
 
     [Header("Cut-in por Habilidad (al ejecutar)")]
     [Tooltip("Ej: cutin_0_A, cutin_0_B (elige uno al azar al usar habilidad 0)")]
     [SerializeField] private Image[] damageCutinImages;
 
-    [Tooltip("Im醙enes de cut-in al usar habilidad 1 (Curaci髇)")]
+    [Tooltip("Im谩genes de cut-in al usar habilidad 1 (Curaci贸n)")]
     [SerializeField] private Image[] healCutinImages;
 
-    [Tooltip("Im醙enes de cut-in al usar habilidad 2 (Clonar)")]
+    [Tooltip("Im谩genes de cut-in al usar habilidad 2 (Clonar)")]
     [SerializeField] private Image[] cloneCutinImages;
 
-    [Tooltip("Im醙enes de cut-in al usar habilidad 3 (Refrescar)")]
+    [Tooltip("Im谩genes de cut-in al usar habilidad 3 (Refrescar)")]
     [SerializeField] private Image[] refreshCutinImages;
 
-    [Header("Configuraci髇 de Prefabs de Bolas")]
+    [Header("Configuraci贸n de Prefabs de Bolas")]
     [SerializeField] private GameObject damageBallPrefab;
     [SerializeField] private GameObject healBallPrefab;
     [SerializeField] private GameObject cloneBallPrefab;
     [SerializeField] private GameObject refreshBallPrefab;
 
-    [Header("Configuraci髇 de Habilidades")]
+    [Header("Configuraci贸n de Habilidades")]
     [SerializeField] private int damageCost = 150;
     [SerializeField] private int damageEffectValue = 100;
 
@@ -61,10 +61,18 @@ public class TurnManager : MonoBehaviour
     [Tooltip("How many times Duplicate can be used per shot. 2 uses = up to 3 balls.")]
     [SerializeField, Min(0)] private int maxDuplicateUses = 2;
 
-    [SerializeField] private int refreshCost = 300;
-    [SerializeField] private BoxCollider refreshArea;
+    [SerializeField] private int refreshCost = 100;
+    [SerializeField] private BoxCollider refreshArea;   // no longer used, you can delete it
+    [Tooltip("Fallback prefab (a round peg) for any peg whose Hits To Break isn't in the list below.")]
     [SerializeField] private GameObject pegPrefab;
+    [Tooltip("One entry per peg variant. Hits To Break 1 = round peg prefab, 2 = square peg prefab. Use prefab ASSETS from the Project window.")]
+    [SerializeField] private PegPrefabEntry[] respawnPrefabs;   // NEW
     [SerializeField] private int refreshNumber;
+    [Tooltip("How many times Refresh can be used per turn.")]
+    [SerializeField, Min(0)] private int maxRefreshUsesPerTurn = 1;
+    [Tooltip("Whose destroyed pegs come back. true = the player's board.")]
+    [SerializeField] private bool refreshPlayerSide = true;
+    private int refreshUsesThisTurn;
 
     [Header("Balance")]
     [Tooltip("Points per peg hit. Same for every peg color. Additive: each hit adds this amount.")]
@@ -103,11 +111,15 @@ public class TurnManager : MonoBehaviour
     public int PointsToActivate => pointsToActivate;
     public bool PlayerCanAct => !isGameOver && !isEndingTurn && !isAbilityOn && !player1Shot;
 
-    // False when the selected ability can't be used right now (Duplicate already at its limit).
+    // False when the selected ability can't be used right now (Duplicate at its limit,
+    // or Refresh already used this turn / nothing to bring back).
     // The UI reads this so the "ready" glow doesn't show for a skill that won't fire.
-    public bool AbilityAvailable => !DuplicateMaxedOut;
+    public bool AbilityAvailable => !DuplicateMaxedOut && !RefreshBlocked;
 
     private bool DuplicateMaxedOut => currentAbility == 2 && maxBalls >= 1 + maxDuplicateUses;
+
+    private bool RefreshBlocked => currentAbility == 3 &&
+        (refreshUsesThisTurn >= maxRefreshUsesPerTurn || FeedbackBalls.DestroyedCount(refreshPlayerSide) == 0);
 
     public bool IsGameOver => isGameOver;
     public int CurrentAbility => currentAbility;
@@ -123,7 +135,7 @@ public class TurnManager : MonoBehaviour
     [Header("Habilidad")]
     [SerializeField] private int abilityCharge;
 
-    [Header("Salud y Da駉 de Jugadores")]
+    [Header("Salud y Da帽o de Jugadores")]
     [SerializeField] private int player1MaxHP;
     [SerializeField] private int player2MaxHP;
     [SerializeField] private int player1CurrentHP;
@@ -131,7 +143,7 @@ public class TurnManager : MonoBehaviour
     private int player1DamageToTake;
     private int player2DamageToTake;
 
-    [Header("Configuraci髇 del Enemigo")]
+    [Header("Configuraci贸n del Enemigo")]
     [SerializeField] private GameObject spawnPoint;
     [SerializeField] private float force;
     [SerializeField] private Collider enemyAimArea;
@@ -139,7 +151,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private float spawnPointMaxRotation;
     [SerializeField] private float launchSpeed = 12f;
 
-    [Header("Rotaci髇 del lanzador enemigo")]
+    [Header("Rotaci贸n del lanzador enemigo")]
     [SerializeField] private Transform enemyLauncher;
     [SerializeField] private float launcherAngleOffset = -90f;
     [SerializeField] private float launcherRotateDuration = 0.35f;
@@ -155,7 +167,7 @@ public class TurnManager : MonoBehaviour
     private bool isTurnNoticeRunning = false;
     private bool isEndingTurn = false;
 
-    [Header("Configuraci髇 de Habilidad Especial")]
+    [Header("Configuraci贸n de Habilidad Especial")]
     [SerializeField] private float abilityInDuration = 0.12f;
     [SerializeField] private float abilityWaitTime = 0.5f;
     [SerializeField] private float abilityWaitToUnfreeze = 0.2f;
@@ -168,6 +180,8 @@ public class TurnManager : MonoBehaviour
 
     void Start()
     {
+        FeedbackBalls.ClearDestroyedRecords();   // fresh level, nothing to bring back yet
+
         HideAllCutins();
 
         player1CurrentHP = player1MaxHP;
@@ -248,6 +262,7 @@ public class TurnManager : MonoBehaviour
         enemyRoutine = null;
 
         maxBalls = 1;   // Duplicate uses are per shot, so they refill every turn
+        refreshUsesThisTurn = 0;   // Refresh can be used once again
         currentBallsDestroyed = 0;
         player1DamageToTake = 0;
         player2DamageToTake = 0;
@@ -489,18 +504,9 @@ public class TurnManager : MonoBehaviour
             case 0: player2CurrentHP -= effectValue; break;
             case 1: player1CurrentHP = Mathf.Min(player1MaxHP, player1CurrentHP + effectValue); break;
             case 2: maxBalls++; break;   // the AbilityAvailable check above guarantees we're under the limit
-            case 3:
-                for (int i = 0; i < refreshNumber; i++)
-                {
-                    Vector3 spawnArea = new Vector3(
-                        Random.Range(refreshArea.bounds.min.x, refreshArea.bounds.max.x),
-                        Random.Range(refreshArea.bounds.min.y, refreshArea.bounds.max.y),
-                        15);
-
-                    var instance = Instantiate(pegPrefab, spawnArea, Quaternion.identity);
-                    var fb = instance.GetComponent<FeedbackBalls>();
-                    if (fb != null) fb.HoldForSpawnPop();
-                }
+            case 3:   // respawn the destroyed pegs (round and square) at their original spots
+                refreshUsesThisTurn++;
+                FeedbackBalls.RespawnDestroyed(refreshNumber, refreshPlayerSide, pegPrefab, respawnPrefabs);
                 break;
             default: break;
         }
@@ -573,7 +579,7 @@ public class TurnManager : MonoBehaviour
         cutinImage.gameObject.SetActive(true);
         rect.anchoredPosition = startPos + enterOffset;
 
-        // Animaci髇 de entrada (sin tocar tama駉 ni escala)
+        // Animaci贸n de entrada (sin tocar tama帽o ni escala)
         float t = 0f;
         float inDur = Mathf.Max(0.01f, abilityInDuration);
         while (t < inDur)
@@ -593,7 +599,7 @@ public class TurnManager : MonoBehaviour
             yield return new WaitForSecondsRealtime(abilityWaitTime);
         }
 
-        // Animaci髇 de salida (sin tocar tama駉 ni escala)
+        // Animaci贸n de salida (sin tocar tama帽o ni escala)
         t = 0f;
         float outDur = Mathf.Max(0.01f, abilityInDuration);
         Vector2 exitOffset = new Vector2(250f, 0f);
