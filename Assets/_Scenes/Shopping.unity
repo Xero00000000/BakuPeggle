@@ -10966,7 +10966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.2
+  growAmount: 0.1
   speed: 10
 --- !u!222 &1417172511
 CanvasRenderer:
@@ -11096,7 +11096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d02586282a39d84b8d6d4593f929347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  growAmount: 0.2
+  growAmount: 0.1
   speed: 10
 --- !u!114 &1442478340
 MonoBehaviour:

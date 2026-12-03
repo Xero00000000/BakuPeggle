@@ -1679,6 +1679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   launcher: {fileID: 6072841121991173222}
+  turnManager: {fileID: 2451036635141972937}
   spawnPoint: {fileID: 8439115870987689003}
   maxDistance: 20
   maxBounces: 2
@@ -1689,7 +1690,14 @@ MonoBehaviour:
   maxSteps: 240
   postBounceDistance: 3
   fadeAfterBounce: 1
-  lineColor: {r: 1, g: 0, b: 0, a: 1}
+  colorByBall: 1
+  ballColors:
+  - {r: 0.85, g: 0.15, b: 0.15, a: 1}
+  - {r: 0.15, g: 0.7, b: 0.2, a: 1}
+  - {r: 0.2, g: 0.6, b: 0.9, a: 1}
+  - {r: 0.14901961, g: 0.7019608, b: 0.20000002, a: 1}
+  fallbackColor: {r: 1, g: 0, b: 0, a: 1}
+  brighten: 0.2
   lineZ: 15
 --- !u!1 &4382793424430438500
 GameObject:

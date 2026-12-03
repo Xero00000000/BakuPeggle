@@ -6,6 +6,7 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private PegLauncher launcher;
+    [SerializeField] private TurnManager turnManager;
     [SerializeField] private Transform spawnPoint;
 
     [Header("Configuración")]
@@ -23,7 +24,22 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
     [SerializeField] private float postBounceDistance = 3f;
     [Tooltip("Fade the line out after the first hit so the shaky part is barely visible.")]
     [SerializeField] private bool fadeAfterBounce = true;
-    [SerializeField] private Color lineColor = Color.red;
+
+    [Header("Color por Marbeast")]
+    [Tooltip("Color the line with the equipped ball's color.")]
+    [SerializeField] private bool colorByBall = true;
+    [Tooltip("Index = ability: 0 Damage, 1 Heal, 2 Duplicate, 3 Bomb")]
+    [SerializeField]
+    private Color[] ballColors = new Color[]
+    {
+        new Color(0.85f, 0.15f, 0.15f),   // 0 damage
+        new Color(0.15f, 0.7f, 0.2f),     // 1 heal
+        new Color(0.2f, 0.6f, 0.9f),      // 2 duplicate
+        new Color(0.9f, 0.6f, 0.1f)       // 3 bomb
+    };
+    [SerializeField] private Color fallbackColor = Color.red;
+    [Tooltip("Mix with white so dark colors stay visible. 0 = exact color.")]
+    [Range(0f, 1f)][SerializeField] private float brighten = 0.2f;
 
     [Header("Dibujo")]
     [Tooltip("Z where the pegs live (your logs show 15). Only matters with a perspective camera.")]
@@ -54,13 +70,13 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
         lineRenderer.endWidth = 0.2f;
         lineRenderer.sortingOrder = 32767;
         gradient = new Gradient();
-        ApplyGradient(-1f, 1f);
     }
 
     void LateUpdate()
     {
         if (launcher == null) launcher = GetComponentInParent<PegLauncher>();
         if (launcher == null) launcher = FindFirstObjectByType<PegLauncher>();
+        if (turnManager == null) turnManager = FindFirstObjectByType<TurnManager>();
         if (launcher == null || spawnPoint == null) return;
 
         lineRenderer.enabled = true;
@@ -72,6 +88,7 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
         filter.useTriggers = false;
 
         Simulate();
+        ApplyGradient();
     }
 
     private void ReadBallData(GameObject prefab)
@@ -108,10 +125,10 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
         bouncedOff.Clear();
         points.Clear();
         points.Add(new Vector3(pos.x, pos.y, lineZ));
+        firstHitPointIndex = -1;
 
         for (int i = 0; i < maxSteps; i++)
         {
-            // Stop the shaky part early: only a short stub after the first hit
             if (firstHitDist >= 0f && travelled - firstHitDist >= postBounceDistance) break;
 
             vel += Physics2D.gravity * gravityScale * dt;
@@ -149,7 +166,11 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
             bool isPeg = IsPeg(hit.collider);
             if (isPeg && stopAtPegs) break;
 
-            if (firstHitDist < 0f) firstHitDist = travelled;
+            if (firstHitDist < 0f)
+            {
+                firstHitDist = travelled;
+                firstHitPointIndex = points.Count - 1;
+            }
 
             bounces++;
             if (bounces >= maxBounces || travelled >= maxDistance) break;
@@ -164,39 +185,70 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
             pos += hit.normal * 0.01f;
         }
 
-        ApplyGradient(firstHitDist, travelled);
-
         lineRenderer.positionCount = points.Count;
         lineRenderer.SetPositions(points.ToArray());
     }
 
-    // Solid up to the first hit, then fades to transparent
-    private void ApplyGradient(float firstHitDist, float total)
+    private int firstHitPointIndex = -1;
+
+    // One color for the whole line (the equipped ball's); alpha fades after the first hit
+    private void ApplyGradient()
     {
+        Color c = GetBallColor();
+
         var colorKeys = new[]
         {
-            new GradientColorKey(lineColor, 0f),
-            new GradientColorKey(lineColor, 1f)
+            new GradientColorKey(c, 0f),
+            new GradientColorKey(c, 1f)
         };
 
         GradientAlphaKey[] alphaKeys;
-        if (!fadeAfterBounce || firstHitDist <= 0f || total <= firstHitDist + 0.01f)
+        float firstT = 1f;
+
+        if (firstHitPointIndex > 0 && points.Count > 1)
+        {
+            float total = 0f, toHit = 0f;
+            for (int i = 1; i < points.Count; i++)
+            {
+                total += Vector3.Distance(points[i - 1], points[i]);
+                if (i == firstHitPointIndex) toHit = total;
+            }
+            if (total > 0.0001f) firstT = toHit / total;
+        }
+
+        if (!fadeAfterBounce || firstT >= 0.99f)
         {
             alphaKeys = new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) };
         }
         else
         {
-            float t = Mathf.Clamp(firstHitDist / total, 0.01f, 0.98f);
+            firstT = Mathf.Clamp(firstT, 0.01f, 0.98f);
             alphaKeys = new[]
             {
                 new GradientAlphaKey(1f, 0f),
-                new GradientAlphaKey(1f, t),
+                new GradientAlphaKey(1f, firstT),
                 new GradientAlphaKey(0f, 1f)
             };
         }
 
         gradient.SetKeys(colorKeys, alphaKeys);
         lineRenderer.colorGradient = gradient;
+    }
+
+    private Color GetBallColor()
+    {
+        Color c = fallbackColor;
+
+        if (colorByBall && turnManager != null)
+        {
+            int idx = turnManager.CurrentAbility;
+            if (ballColors != null && idx >= 0 && idx < ballColors.Length)
+                c = ballColors[idx];
+        }
+
+        c = Color.Lerp(c, Color.white, brighten);
+        c.a = 1f;
+        return c;
     }
 
     private bool IsIgnored(Collider2D c)
