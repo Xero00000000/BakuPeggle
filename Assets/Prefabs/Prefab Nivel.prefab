@@ -479,7 +479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be6110cec94ee4b4587d0a41364503db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainCamera: {fileID: 0}
+  mainCamera: {fileID: 8591369889659528317}
   mouseDetectionLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -1535,8 +1535,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4262784313896486069}
-  - component: {fileID: 1917675856628822285}
-  - component: {fileID: 8969217380156252537}
+  - component: {fileID: 2060568103817431574}
+  - component: {fileID: 7910153280369973576}
   m_Layer: 0
   m_Name: AimLaser
   m_TagString: Untagged
@@ -1559,7 +1559,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5406442909211862208}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!120 &1917675856628822285
+--- !u!120 &2060568103817431574
 LineRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -1583,7 +1583,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1609,13 +1609,13 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.3
+    widthMultiplier: 1
     widthCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.0491333
-        value: 0.10457611
+        time: 0
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -1666,7 +1666,7 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &8969217380156252537
+--- !u!114 &7910153280369973576
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1675,17 +1675,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 4280038677414400054}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae1f1fd47abe28c4a8f246520007a159, type: 3}
+  m_Script: {fileID: 11500000, guid: 8473a8a3568dfb047be0597098cb7aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   launcher: {fileID: 6072841121991173222}
   spawnPoint: {fileID: 8439115870987689003}
-  ballRadius: 0.5
   maxDistance: 20
   maxBounces: 2
+  stopAtPegs: 0
   collisionMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 264
+  maxSteps: 240
+  postBounceDistance: 3
+  fadeAfterBounce: 1
+  lineColor: {r: 1, g: 0, b: 0, a: 1}
+  lineZ: 15
 --- !u!1 &4382793424430438500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1798,7 +1803,7 @@ MonoBehaviour:
   enemyAimArea: {fileID: 6048730725119699730}
   spawnPointMinRotation: -180
   spawnPointMaxRotation: 0
-  launchSpeed: 12
+  launchSpeed: 20
   enemyLauncher: {fileID: 6706350045427088871}
   launcherAngleOffset: 90
   launcherRotateDuration: 0.35
@@ -4071,7 +4076,7 @@ MonoBehaviour:
   cloneBallPrefab: {fileID: 2717892554777837764, guid: a43d08ea1fcdf924792dd7af3b2acc54, type: 3}
   bombBallPrefab: {fileID: 2717892554777837764, guid: b7a2fd7745e41754d8d1da1f247a1e8e, type: 3}
   spawnPoint: {fileID: 8439115870987689003}
-  force: 80
+  launchSpeed: 20
   audioClip: {fileID: 8300000, guid: bfa1b50caeaee23448156f683a3b952d, type: 3}
   audioSource: {fileID: 2315698125717557833}
   isTurn: 0
