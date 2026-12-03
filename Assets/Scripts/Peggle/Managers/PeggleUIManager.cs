@@ -69,6 +69,13 @@ public class PeggleUIManager : MonoBehaviour
     [Header("Game Over Timing")]
     [SerializeField] private float gameOverScreenDelay = 1.0f;   // pause after the damage anim before Win/Lose shows
 
+    [Header("Game Over Text (slides in before Win/Lose)")]
+    [Tooltip("Place it in the editor where it should END (center of the screen). Don't make it a child of the Win/Lose canvas.")]
+    [SerializeField] private RectTransform gameOverText;
+    [SerializeField] private SlideDirection gameOverSlideFrom = SlideDirection.FromLeft;
+    [SerializeField] private float gameOverSlideDuration = 0.5f;
+    [SerializeField] private float gameOverTextHold = 1.2f;   // time it stays in the center
+
     [Header("UI Puntos")]
     [SerializeField] private GameObject player1PointsCanvas;
     [SerializeField] private TextMeshProUGUI player1PointsText;
@@ -250,6 +257,7 @@ public class PeggleUIManager : MonoBehaviour
 
         if (winCanvas != null) winCanvas.SetActive(false);
         if (loseCanvas != null) loseCanvas.SetActive(false);
+        if (gameOverText != null) gameOverText.gameObject.SetActive(false);
         if (player1PointsCanvas != null) player1PointsCanvas.SetActive(false);
         if (player2PointsCanvas != null) player2PointsCanvas.SetActive(false);
         if (turnNoticeCanvas != null) turnNoticeCanvas.SetActive(false);
@@ -564,6 +572,8 @@ public class PeggleUIManager : MonoBehaviour
         // Let the health bar / damage effect finish
         yield return new WaitForSecondsRealtime(gameOverScreenDelay);
 
+        yield return ShowGameOverTextRoutine();
+
         if (playerWon)
         {
             if (winCanvas != null) winCanvas.SetActive(true);
@@ -572,6 +582,42 @@ public class PeggleUIManager : MonoBehaviour
         {
             if (loseCanvas != null) loseCanvas.SetActive(true);
         }
+    }
+
+    private IEnumerator ShowGameOverTextRoutine()
+    {
+        if (gameOverText == null) yield break;
+
+        gameOverText.gameObject.SetActive(true);
+
+        Vector2 target = gameOverText.anchoredPosition;
+
+        // Start one full canvas away, so it begins off screen
+        Canvas canvas = gameOverText.GetComponentInParent<Canvas>();
+        Vector2 area = canvas != null
+            ? ((RectTransform)canvas.rootCanvas.transform).rect.size
+            : new Vector2(Screen.width, Screen.height);
+
+        Vector2 offset = gameOverSlideFrom switch
+        {
+            SlideDirection.FromLeft => new Vector2(-area.x, 0f),
+            SlideDirection.FromRight => new Vector2(area.x, 0f),
+            SlideDirection.FromTop => new Vector2(0f, area.y),
+            _ => new Vector2(0f, -area.y)
+        };
+
+        float duration = Mathf.Max(0.01f, gameOverSlideDuration);
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+        {
+            float ease = 1f - Mathf.Pow(1f - t / duration, 3f);   // ease out
+            gameOverText.anchoredPosition = Vector2.LerpUnclamped(target + offset, target, ease);
+            yield return null;
+        }
+        gameOverText.anchoredPosition = target;
+
+        yield return new WaitForSecondsRealtime(gameOverTextHold);
+
+        gameOverText.gameObject.SetActive(false);
     }
 
     public void AddPoints(Component sender, bool player, int type)

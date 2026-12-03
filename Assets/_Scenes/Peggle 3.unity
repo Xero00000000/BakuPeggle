@@ -282,6 +282,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 889142823769953118, guid: 345f3646c3846f34299255f682d40785, type: 3}
   m_PrefabInstance: {fileID: 56183765}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &67016890 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2731350020881285913, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+  m_PrefabInstance: {fileID: 3010533293984755248}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3010533293984755249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa80288316d15a48a1958a88cd53ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &98090141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11821,6 +11832,10 @@ PrefabInstance:
       propertyPath: 'outlineImages.Array.data[3]'
       value: 
       objectReference: {fileID: 686064939}
+    - target: {fileID: 633767841406836957, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 732567931256687950, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.2
@@ -11841,6 +11856,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1.71
       objectReference: {fileID: 0}
+    - target: {fileID: 1182343261902850409, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: _scenesToLoad.Array.data[0].m_SceneName
+      value: Peggle 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1182343261902850409, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: _scenesToLoad.Array.data[0].m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: aaef7a8fe7b444c4581f4162ecb5a077, type: 3}
     - target: {fileID: 1269683746249815149, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: move
       value: 1
@@ -11890,12 +11913,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4369493906956864014, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 67016890}
+    - target: {fileID: 4369493906956864014, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Restart
+      value: RaiseEvent
       objectReference: {fileID: 0}
     - target: {fileID: 4369493906956864014, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RToReload, Assembly-CSharp
+      value: LoadScenes, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4636380667711755374, guid: ff4a9b441532fb944812d4299fc9d6f7, type: 3}
       propertyPath: move
