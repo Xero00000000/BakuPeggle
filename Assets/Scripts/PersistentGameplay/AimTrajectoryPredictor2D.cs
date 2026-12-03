@@ -46,7 +46,15 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
     [SerializeField] private float lineZ = 15f;
 
     private LineRenderer lineRenderer;
-    private readonly List<Vector3> points = new List<Vector3>();
+    // One list of points per piece of line. A teleport ends a piece and starts a new one.
+    private readonly List<List<Vector3>> segments = new List<List<Vector3>>();
+    private readonly List<LineRenderer> extraLines = new List<LineRenderer>();
+    private int segmentCount;
+    private float drawnLength;
+    private float firstHitLength = -1f;
+
+    private readonly RaycastHit2D[] portalResults = new RaycastHit2D[32];
+    private readonly Dictionary<TeleportPeg, float> portalReadyAt = new Dictionary<TeleportPeg, float>();
     private readonly RaycastHit2D[] results = new RaycastHit2D[8];
     private readonly HashSet<Collider2D> bouncedOff = new HashSet<Collider2D>();
     private ContactFilter2D filter;
@@ -88,7 +96,13 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
         filter.useTriggers = false;
 
         Simulate();
-        ApplyGradient();
+        Draw();
+    }
+
+    private void OnDisable()
+    {
+        foreach (var line in extraLines)
+            if (line != null) line.enabled = false;
     }
 
     private void ReadBallData(GameObject prefab)
@@ -121,11 +135,17 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
         float travelled = 0f;
         float firstHitDist = -1f;
         int bounces = 0;
+        TeleportPeg arrivedAt = null;   // exit portal the preview is still inside
 
         bouncedOff.Clear();
-        points.Clear();
-        points.Add(new Vector3(pos.x, pos.y, lineZ));
-        firstHitPointIndex = -1;
+        portalReadyAt.Clear();
+        segmentCount = 0;
+        drawnLength = 0f;
+        firstHitLength = -1f;
+        StartSegment(pos);
+
+        ContactFilter2D portalFilter = filter;
+        portalFilter.useTriggers = true;   // portals are triggers
 
         for (int i = 0; i < maxSteps; i++)
         {
@@ -150,18 +170,39 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
                 break;
             }
 
+            // A portal reached before any solid hit sends the preview to its partner
+            float simTime = i * dt;
+            float limit = found ? hit.distance : dist;
+            if (FindPortal(pos, dir, limit, portalFilter, simTime, ref arrivedAt,
+                           out TeleportPeg portal, out RaycastHit2D entry))
+            {
+                TeleportPeg dest = portal.LinkedPeg;
+                travelled += entry.distance;
+                AddPoint(entry.centroid);
+                AddPoint(portal.transform.position);   // the ball spirals into the center
+
+                portalReadyAt[portal] = portalReadyAt[dest] = simTime + portal.Cooldown;
+                arrivedAt = dest;
+
+                pos = dest.transform.position;
+                vel = portal.ExitVelocity(vel, dest);
+                StartSegment(pos);
+                if (travelled >= maxDistance) break;
+                continue;
+            }
+
             if (!found)
             {
                 pos += delta;
                 travelled += dist;
-                points.Add(new Vector3(pos.x, pos.y, lineZ));
+                AddPoint(pos);
                 if (travelled >= maxDistance) break;
                 continue;
             }
 
             pos = hit.centroid;
             travelled += hit.distance;
-            points.Add(new Vector3(pos.x, pos.y, lineZ));
+            AddPoint(pos);
 
             bool isPeg = IsPeg(hit.collider);
             if (isPeg && stopAtPegs) break;
@@ -169,7 +210,7 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
             if (firstHitDist < 0f)
             {
                 firstHitDist = travelled;
-                firstHitPointIndex = points.Count - 1;
+                firstHitLength = drawnLength;
             }
 
             bounces++;
@@ -184,55 +225,119 @@ public class AimTrajectoryPredictor2D : MonoBehaviour
             vel = vt - vn * bounce * hit.normal;
             pos += hit.normal * 0.01f;
         }
-
-        lineRenderer.positionCount = points.Count;
-        lineRenderer.SetPositions(points.ToArray());
     }
 
-    private int firstHitPointIndex = -1;
-
-    // One color for the whole line (the equipped ball's); alpha fades after the first hit
-    private void ApplyGradient()
+    private bool FindPortal(Vector2 pos, Vector2 dir, float distance, ContactFilter2D portalFilter, float simTime,
+                            ref TeleportPeg arrivedAt, out TeleportPeg portal, out RaycastHit2D entry)
     {
-        Color c = GetBallColor();
+        portal = null;
+        entry = default;
+        bool stillInside = false;
 
+        int count = Physics2D.CircleCast(pos, radius, dir, portalFilter, portalResults, distance);
+        for (int h = 0; h < count; h++)   // sorted by distance
+        {
+            Collider2D c = portalResults[h].collider;
+            if (c == null || !c.TryGetComponent(out TeleportPeg candidate)) continue;
+
+            if (candidate == arrivedAt) { stillInside = true; continue; }
+            if (portal != null || !candidate.CanTeleport) continue;
+            if (portalReadyAt.TryGetValue(candidate, out float readyAt) && simTime < readyAt) continue;
+
+            portal = candidate;
+            entry = portalResults[h];
+        }
+
+        if (!stillInside) arrivedAt = null;
+        return portal != null;
+    }
+
+    private void StartSegment(Vector2 start)
+    {
+        if (segmentCount == segments.Count) segments.Add(new List<Vector3>());
+
+        segments[segmentCount].Clear();
+        segments[segmentCount].Add(new Vector3(start.x, start.y, lineZ));
+        segmentCount++;
+    }
+
+    private void AddPoint(Vector2 p)
+    {
+        List<Vector3> segment = segments[segmentCount - 1];
+        Vector3 next = new Vector3(p.x, p.y, lineZ);
+        drawnLength += Vector3.Distance(segment[segment.Count - 1], next);
+        segment.Add(next);
+    }
+
+    // The first piece uses this object's LineRenderer, the pieces after a teleport use copies of it
+    private void Draw()
+    {
+        while (extraLines.Count < segmentCount - 1) extraLines.Add(CreateExtraLine());
+
+        Color c = GetBallColor();
+        float start = 0f;
+
+        for (int s = 0; s <= extraLines.Count; s++)
+        {
+            LineRenderer line = s == 0 ? lineRenderer : extraLines[s - 1];
+            line.enabled = s < segmentCount;
+            if (!line.enabled) continue;
+
+            List<Vector3> segment = segments[s];
+            line.positionCount = segment.Count;
+            for (int i = 0; i < segment.Count; i++) line.SetPosition(i, segment[i]);
+
+            float length = 0f;
+            for (int i = 1; i < segment.Count; i++) length += Vector3.Distance(segment[i - 1], segment[i]);
+
+            ApplyGradient(line, c, start, start + length);
+            start += length;
+        }
+    }
+
+    private LineRenderer CreateExtraLine()
+    {
+        var go = new GameObject("AimSegment");
+        go.layer = gameObject.layer;
+        go.transform.SetParent(transform, false);
+
+        var line = go.AddComponent<LineRenderer>();
+        line.useWorldSpace = true;
+        line.sharedMaterial = lineRenderer.sharedMaterial;
+        line.widthCurve = lineRenderer.widthCurve;
+        line.widthMultiplier = lineRenderer.widthMultiplier;
+        line.textureMode = lineRenderer.textureMode;
+        line.alignment = lineRenderer.alignment;
+        line.numCapVertices = lineRenderer.numCapVertices;
+        line.numCornerVertices = lineRenderer.numCornerVertices;
+        line.sortingLayerID = lineRenderer.sortingLayerID;
+        line.sortingOrder = lineRenderer.sortingOrder;
+        line.shadowCastingMode = lineRenderer.shadowCastingMode;
+        line.receiveShadows = lineRenderer.receiveShadows;
+        return line;
+    }
+
+    // One color for the whole line (the equipped ball's); alpha fades after the first hit.
+    // from/to are this piece's position along the whole path.
+    private void ApplyGradient(LineRenderer line, Color c, float from, float to)
+    {
         var colorKeys = new[]
         {
             new GradientColorKey(c, 0f),
             new GradientColorKey(c, 1f)
         };
 
-        GradientAlphaKey[] alphaKeys;
-        float firstT = 1f;
+        bool fade = fadeAfterBounce && firstHitLength > 0f && drawnLength - firstHitLength > drawnLength * 0.01f;
+        float AlphaAt(float length) =>
+            fade ? 1f - Mathf.Clamp01((length - firstHitLength) / (drawnLength - firstHitLength)) : 1f;
 
-        if (firstHitPointIndex > 0 && points.Count > 1)
-        {
-            float total = 0f, toHit = 0f;
-            for (int i = 1; i < points.Count; i++)
-            {
-                total += Vector3.Distance(points[i - 1], points[i]);
-                if (i == firstHitPointIndex) toHit = total;
-            }
-            if (total > 0.0001f) firstT = toHit / total;
-        }
+        var alphaKeys = new List<GradientAlphaKey> { new GradientAlphaKey(AlphaAt(from), 0f) };
+        if (fade && firstHitLength > from && firstHitLength < to)
+            alphaKeys.Add(new GradientAlphaKey(1f, (firstHitLength - from) / (to - from)));
+        alphaKeys.Add(new GradientAlphaKey(AlphaAt(to), 1f));
 
-        if (!fadeAfterBounce || firstT >= 0.99f)
-        {
-            alphaKeys = new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) };
-        }
-        else
-        {
-            firstT = Mathf.Clamp(firstT, 0.01f, 0.98f);
-            alphaKeys = new[]
-            {
-                new GradientAlphaKey(1f, 0f),
-                new GradientAlphaKey(1f, firstT),
-                new GradientAlphaKey(0f, 1f)
-            };
-        }
-
-        gradient.SetKeys(colorKeys, alphaKeys);
-        lineRenderer.colorGradient = gradient;
+        gradient.SetKeys(colorKeys, alphaKeys.ToArray());
+        line.colorGradient = gradient;   // the renderer keeps its own copy
     }
 
     private Color GetBallColor()

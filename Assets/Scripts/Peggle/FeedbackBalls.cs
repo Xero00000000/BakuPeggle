@@ -67,6 +67,12 @@ public class FeedbackBalls : MonoBehaviour
     private Vector3 spawnScale;
     private bool spawnHeld;
 
+    // Pegs brought back by Refresh that haven't finished growing. TurnManager blocks shooting while there are any.
+    private static readonly HashSet<FeedbackBalls> respawning = new HashSet<FeedbackBalls>();
+    public static bool IsRespawning => respawning.Count > 0;
+
+    private void OnDestroy() => respawning.Remove(this);
+
     // ---------------- respawn system (Refresh marbeast) ----------------
     [Header("Respawn (Refresh marbeast)")]
     [Tooltip("Not needed anymore. Inside a scene this field gets remapped to the peg's own root, which the script uses as the root. Which prefab to respawn with is set on TurnManager > Respawn Prefabs.")]
@@ -97,6 +103,7 @@ public class FeedbackBalls : MonoBehaviour
     {
         destroyedPegs.Clear();
         pendingSpawn.Clear();
+        respawning.Clear();
     }
 
     public static void ClearDestroyedRecords() => destroyedPegs.Clear();
@@ -166,6 +173,7 @@ public class FeedbackBalls : MonoBehaviour
             fb.popTarget = go.transform;   // pop the whole peg
             fb.RestoreFrom(r);
             fb.HoldForSpawnPop();
+            respawning.Add(fb);
 
             used.Add(idx);
             spawned++;
@@ -430,7 +438,7 @@ public class FeedbackBalls : MonoBehaviour
         isBreaking = true;
         RememberForRespawn();   // so the Refresh marbeast can bring it back
 
-        StartParticles(collision);
+        StartParticles(collision, hitStreak);
 
         if (pegCollider != null) pegCollider.enabled = false;
 
@@ -703,7 +711,7 @@ public class FeedbackBalls : MonoBehaviour
         chromaticComponent.intensity.value = newIntensity;
     }
 
-    private void StartParticles(Collision2D collision)
+    private void StartParticles(Collision2D collision, int streak)
     {
         if (impactVFXPrefab == null) return;
 
@@ -728,8 +736,8 @@ public class FeedbackBalls : MonoBehaviour
 
         vfxInstance.SetVector4(vfxColorPropertyName, targetColor);
 
-        // Combo scaling: hitStreak is already updated by UpdateComboState() before this runs
-        float k = vfxComboCurve.Evaluate(Mathf.InverseLerp(1, vfxMaxCombo, hitStreak));
+        // Combo scaling: on hits, the streak is already updated by UpdateComboState()
+        float k = vfxComboCurve.Evaluate(Mathf.InverseLerp(1, vfxMaxCombo, streak));
         float sizeMult = Mathf.Lerp(vfxSizeMultiplier.x, vfxSizeMultiplier.y, k);
         float lifetimeMult = Mathf.Lerp(vfxLifetimeMultiplier.x, vfxLifetimeMultiplier.y, k);
         float floatForce = Mathf.Lerp(vfxFloatStrength.x, vfxFloatStrength.y, k);
@@ -749,6 +757,7 @@ public class FeedbackBalls : MonoBehaviour
     {
         spawnScale = PopTarget.localScale;
         PopTarget.localScale = Vector3.zero;
+        if (pegCollider != null) pegCollider.enabled = false;   // can't be hit while hidden or growing
         spawnHeld = true;
         pendingSpawn.Add(this);
         StartCoroutine(SpawnSafetyRelease());
@@ -791,5 +800,9 @@ public class FeedbackBalls : MonoBehaviour
             yield return null;
         }
         PopTarget.localScale = spawnScale;
+
+        if (pegCollider != null) pegCollider.enabled = true;
+        StartParticles(null, 1);   // explosion once fully grown, at base (no combo) size
+        respawning.Remove(this);
     }
 }

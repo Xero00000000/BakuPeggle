@@ -61,6 +61,19 @@ public class TeleportPeg : MonoBehaviour
 
     private bool OnCooldown => busy || Time.time < cooldownEnd;
 
+    // Read by the aim line, so the preview follows the same rules as the real ball
+    public TeleportPeg LinkedPeg => linkedPeg;
+    public float Cooldown => cooldown;
+    public bool CanTeleport => isActiveAndEnabled && linkedPeg != null && !OnCooldown && !linkedPeg.OnCooldown;
+
+    public Vector2 ExitVelocity(Vector2 velocity, TeleportPeg dest)
+    {
+        if (useExitDirection)
+            velocity = (Vector2)dest.transform.up * velocity.magnitude;
+
+        return velocity * exitSpeedMultiplier;
+    }
+
     private void Awake()
     {
         baseScale = transform.localScale;
@@ -196,13 +209,10 @@ public class TeleportPeg : MonoBehaviour
         bt.localScale = originalScale;
 
         // ---- 3) Release the ball ----
-        if (useExitDirection)
-            velocity = (Vector2)dest.transform.up * velocity.magnitude;
-
         dest.ignoredBalls.Add(ball);   // it lands inside the exit trigger, so ignore it until it leaves
 
         rb.simulated = true;
-        rb.linearVelocity = velocity * exitSpeedMultiplier;
+        rb.linearVelocity = ExitVelocity(velocity, dest);
         rb.angularVelocity = angularVelocity;
 
         // ---- 4) Cooldown on both portals ----

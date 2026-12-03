@@ -1792,6 +1792,11 @@ MonoBehaviour:
   refreshCost: 100
   refreshArea: {fileID: 4937823510322406117}
   pegPrefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
+  respawnPrefabs:
+  - hitsToBreak: 1
+    prefab: {fileID: 7616273831579344739, guid: 0941071f9e5f07745946ac8802d3c290, type: 3}
+  - hitsToBreak: 2
+    prefab: {fileID: 7616273831579344739, guid: 345f3646c3846f34299255f682d40785, type: 3}
   refreshNumber: 5
   maxRefreshUsesPerTurn: 1
   refreshPlayerSide: 1

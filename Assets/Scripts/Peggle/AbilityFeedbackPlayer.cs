@@ -175,9 +175,6 @@ public class AbilityFeedbackPlayer : MonoBehaviour
             longest = Mathf.Max(longest, fx.uiDuration);
         }
 
-        // Pegs spawned by Refresh pop in now, staggered
-        FeedbackBalls.ReleaseSpawnPops(fx.pegPopStagger);
-
         yield return new WaitForSecondsRealtime(longest);
     }
 

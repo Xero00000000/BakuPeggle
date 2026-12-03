@@ -109,7 +109,8 @@ public class TurnManager : MonoBehaviour
     };
 
     public int PointsToActivate => pointsToActivate;
-    public bool PlayerCanAct => !isGameOver && !isEndingTurn && !isAbilityOn && !player1Shot;
+    public bool PlayerCanAct => !isGameOver && !isEndingTurn && !isAbilityOn && !player1Shot
+                                && !FeedbackBalls.IsRespawning;
 
     // False when the selected ability can't be used right now (Duplicate at its limit,
     // or Refresh already used this turn / nothing to bring back).
@@ -123,6 +124,7 @@ public class TurnManager : MonoBehaviour
 
     public bool IsGameOver => isGameOver;
     public int CurrentAbility => currentAbility;
+    public bool IsCutinPlaying => cutinRoutine != null;
 
     public int WinReward => winReward;
     private int effectValue => currentAbility switch
@@ -212,7 +214,7 @@ public class TurnManager : MonoBehaviour
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && !player1Shot && abilityCharge >= pointsToActivate
-            && !isAbilityOn && !ignoreShootThisFrame && AbilityAvailable)
+            && !isAbilityOn && !ignoreShootThisFrame && AbilityAvailable && !FeedbackBalls.IsRespawning)
         {
             UseAbility();
         }

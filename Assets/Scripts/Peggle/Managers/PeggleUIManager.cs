@@ -795,17 +795,20 @@ public class PeggleUIManager : MonoBehaviour
             if (damageEffectManager != null) damageEffectManager.TriggerDamageEffect();
             UpdateHealthUI();
             yield return StartCoroutine(ShakeEnemyUI());
-            FeedbackBalls.ReleaseSpawnPops(0.02f);
         }
 
-        // NEW: the cut-in is over, so respawned pegs (Refresh) grow back now
-        FeedbackBalls.ReleaseSpawnPops(0.05f);
+        // The cut-in runs in its own coroutine in TurnManager, so wait for it too
+        while (turnManager != null && turnManager.IsCutinPlaying)
+            yield return null;
 
         yield return new WaitForSecondsRealtime(abilityWaitToUnfreeze);
 
         Time.timeScale = 1f;
         isAbilityOn = false;
         Continue.Raise(this, 2);
+
+        // Cut-in and flash are over and time is running again: respawned pegs (Refresh) grow back
+        FeedbackBalls.ReleaseSpawnPops(fx != null ? fx.pegPopStagger : 0.02f);
 
         if (player1CurrentHP <= 0 || player2CurrentHP <= 0)
             HandleGameOver();
