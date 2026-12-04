@@ -496,7 +496,7 @@ GameObject:
   - component: {fileID: 627231592008219375}
   - component: {fileID: 408807695125265138}
   - component: {fileID: 7170661026646137515}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Roof (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

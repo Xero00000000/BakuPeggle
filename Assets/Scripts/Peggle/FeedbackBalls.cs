@@ -6,13 +6,14 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using UnityEngine.VFX; // Necesario para usar VisualEffect
 
-// NEW: maps a peg variant (by Hits To Break) to the prefab asset used to respawn it
+// Kept so TurnManager > Respawn Prefabs still compiles.
+// The respawn system no longer uses prefabs: it brings back the SAME peg object.
 [System.Serializable]
 public class PegPrefabEntry
 {
     [Tooltip("1 = normal peg, 2 = square peg that breaks on its second hit...")]
     public int hitsToBreak = 1;
-    [Tooltip("Prefab ASSET from the Project window (not an object from the scene).")]
+    [Tooltip("Not used anymore.")]
     public GameObject prefab;
 }
 
@@ -72,26 +73,31 @@ public class FeedbackBalls : MonoBehaviour
     public static bool IsRespawning => respawning.Count > 0;
 
     private void OnDestroy() => respawning.Remove(this);
+    private void OnDisable() => respawning.Remove(this);
 
     // ---------------- respawn system (Refresh marbeast) ----------------
+    // A broken peg is HIDDEN, not destroyed. Refresh shows the same object again
+    // at the exact position / rotation / scale it had, so it always looks identical.
     [Header("Respawn (Refresh marbeast)")]
-    [Tooltip("Not needed anymore. Inside a scene this field gets remapped to the peg's own root, which the script uses as the root. Which prefab to respawn with is set on TurnManager > Respawn Prefabs.")]
+    [Tooltip("Legacy field, not used anymore. You can ignore it.")]
     [SerializeField] private GameObject respawnPrefab;
-    [Tooltip("Root of the peg prefab. Leave empty if this script is on the root. If it's on a child, it's found through the field above.")]
+    [Tooltip("The object that holds the WHOLE peg (the wrapper). Leave empty to find it automatically. A value set here always wins.")]
     [SerializeField] private Transform pegRoot;
 
     private Transform popTarget;   // what the spawn pop scales (the whole peg, not just this child)
-    private Transform PopTarget => popTarget != null ? popTarget : transform;
+    private Transform PopTarget => popTarget != null ? popTarget : GetRoot();
 
     private struct PegRecord
     {
-        public Transform parent;
+        public FeedbackBalls peg;
         public Vector3 position;
         public Quaternion rotation;
-        public Vector3 localScale;
+        public Vector3 rootScale;     // local scale of the root
+        public Vector3 selfScale;     // local scale of the object holding this script
         public int type;
-        public int hitsToBreak;   // NEW: tells square pegs from round ones
         public bool playerPeg;
+        public bool peggActive;
+        public bool peggBgActive;
         public float radius;
     }
 
@@ -112,26 +118,18 @@ public class FeedbackBalls : MonoBehaviour
     {
         int n = 0;
         for (int i = 0; i < destroyedPegs.Count; i++)
-            if (destroyedPegs[i].playerPeg == playerSide) n++;
+            if (destroyedPegs[i].peg != null && destroyedPegs[i].playerPeg == playerSide) n++;
         return n;
     }
 
-    // Prefab for a peg variant: the entry matching its Hits To Break, otherwise the fallback
-    private static GameObject PickPrefab(int hits, PegPrefabEntry[] entries, GameObject fallback)
-    {
-        if (entries != null)
-        {
-            for (int i = 0; i < entries.Length; i++)
-                if (entries[i] != null && entries[i].prefab != null && entries[i].hitsToBreak == hits)
-                    return entries[i].prefab;
-        }
-        return fallback;
-    }
-
-    // Brings back up to 'count' destroyed pegs of one side, at their ORIGINAL positions.
-    // They spawn at scale 0 and wait for ReleaseSpawnPops (called after the cut-in).
+    // Brings back up to 'count' broken pegs of one side, exactly as they were.
+    // They come back at scale 0 and wait for ReleaseSpawnPops (called after the cut-in).
+    // fallbackPrefab and entries are ignored now, they only stay so TurnManager doesn't need changes.
     public static int RespawnDestroyed(int count, bool playerSide, GameObject fallbackPrefab, PegPrefabEntry[] entries)
     {
+        // Drop records of pegs that no longer exist (scene reloaded, etc.)
+        destroyedPegs.RemoveAll(r => r.peg == null);
+
         var candidates = new List<int>();
         for (int i = 0; i < destroyedPegs.Count; i++)
             if (destroyedPegs[i].playerPeg == playerSide) candidates.Add(i);
@@ -142,6 +140,8 @@ public class FeedbackBalls : MonoBehaviour
             (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
         }
 
+        if (count <= 0) count = candidates.Count;   // 0 or less = bring all of them back
+
         var used = new List<int>();
         int spawned = 0;
 
@@ -150,30 +150,9 @@ public class FeedbackBalls : MonoBehaviour
             if (spawned >= count) break;
 
             PegRecord r = destroyedPegs[idx];
-            GameObject prefab = PickPrefab(r.hitsToBreak, entries, fallbackPrefab);
-            if (prefab == null)
-            {
-                Debug.LogWarning($"[Refresh] No prefab for a peg with Hits To Break = {r.hitsToBreak}. Add it to TurnManager > Respawn Prefabs.");
-                continue;
-            }
             if (SpotTaken(r)) continue;
 
-            GameObject go = Instantiate(prefab, r.position, r.rotation, r.parent);
-            go.transform.localScale = r.localScale;
-
-            // The script can be on a child of the prefab root, so search the children too
-            FeedbackBalls fb = go.GetComponentInChildren<FeedbackBalls>(true);
-            if (fb == null)
-            {
-                Debug.LogWarning($"[Refresh] '{prefab.name}' has no FeedbackBalls anywhere in it.");
-                Destroy(go);
-                continue;
-            }
-
-            fb.popTarget = go.transform;   // pop the whole peg
-            fb.RestoreFrom(r);
-            fb.HoldForSpawnPop();
-            respawning.Add(fb);
+            r.peg.Revive(r);
 
             used.Add(idx);
             spawned++;
@@ -202,12 +181,28 @@ public class FeedbackBalls : MonoBehaviour
         return false;
     }
 
-    // The object that gets spawned and destroyed: the prefab root, not necessarily this component's object
+    // The object that gets hidden and shown again: the peg wrapper, not necessarily this component's object
     private Transform GetRoot()
     {
-        return pegRoot != null ? pegRoot : transform;
+        if (pegRoot == null) pegRoot = FindPegRoot();
+        return pegRoot;
     }
 
+    // Walks up while the parent holds only this peg, so it stops below a PegGroup / level container
+    private Transform FindPegRoot()
+    {
+        Transform root = transform;
+
+        while (root.parent != null &&
+               root.parent.GetComponentsInChildren<FeedbackBalls>(true).Length == 1)
+        {
+            root = root.parent;
+        }
+
+        return root;
+    }
+
+    // Called on the final hit, BEFORE any pop / shrink animation touches the scale
     private void RememberForRespawn()
     {
         float radius = 0.3f;
@@ -221,26 +216,57 @@ public class FeedbackBalls : MonoBehaviour
 
         destroyedPegs.Add(new PegRecord
         {
-            parent = root.parent,
+            peg = this,
             position = root.position,
             rotation = root.rotation,
-            localScale = root.localScale,
+            rootScale = root.localScale,
+            selfScale = transform.localScale,
             type = currentType,
-            hitsToBreak = hitsToBreak,
             playerPeg = playerPeg,
+            peggActive = pegg != null && pegg.activeSelf,
+            peggBgActive = peggBg != null && peggBg.activeSelf,
             radius = radius
         });
     }
 
-    private void RestoreFrom(PegRecord r)
+    // Puts this same peg back in the level, hidden at scale 0, ready to pop in
+    private void Revive(PegRecord r)
     {
-        playerPeg = r.playerPeg;
+        Transform root = GetRoot();
 
-        if (types != null && r.type >= 0 && r.type < types.Length)
+        // Exact original pose
+        root.position = r.position;
+        root.rotation = r.rotation;
+        root.localScale = r.rootScale;
+        transform.localScale = r.selfScale;
+
+        var rb = root.GetComponentInChildren<Rigidbody2D>(true);
+        if (rb != null)
         {
-            currentType = r.type;   // same color it had before
-            ApplyType();
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
         }
+
+        // Fresh state
+        hitsTaken = 0;
+        isBreaking = false;
+        lastHitTime = -10f;
+        pointsMultiplier = 1f;
+        chargeMultiplier = 1f;
+
+        playerPeg = r.playerPeg;
+        currentType = r.type;      // same color it had before
+        ApplyType();               // also undoes the "lit" material
+
+        if (pegRenderer != null) pegRenderer.enabled = true;
+
+        root.gameObject.SetActive(true);
+        if (pegg != null && r.peggActive) pegg.SetActive(true);
+        if (peggBg != null && r.peggBgActive) peggBg.SetActive(true);
+
+        popTarget = root;          // pop the whole peg
+        HoldForSpawnPop();
+        respawning.Add(this);
     }
     // ---------------- end of respawn system ----------------
 
@@ -350,13 +376,9 @@ public class FeedbackBalls : MonoBehaviour
     {
         mainCamera = Camera.main;
 
-        // In a scene, the self-reference in 'Respawn Prefab' is remapped to this peg's own root.
-        // Use it as the root, and don't treat it as a prefab to spawn.
-        if (respawnPrefab != null && respawnPrefab.scene.IsValid())
-        {
-            if (pegRoot == null) pegRoot = respawnPrefab.transform;
-            respawnPrefab = null;
-        }
+        // Peg root: use the one assigned by hand, otherwise find the wrapper automatically
+        respawnPrefab = null;   // legacy field, not used anymore
+        if (pegRoot == null) pegRoot = FindPegRoot();
 
         SetupVolumeReference();
 
@@ -436,7 +458,7 @@ public class FeedbackBalls : MonoBehaviour
         }
 
         isBreaking = true;
-        RememberForRespawn();   // so the Refresh marbeast can bring it back
+        RememberForRespawn();   // pose is saved now, before the pop animation changes the scale
 
         StartParticles(collision, hitStreak);
 
@@ -586,12 +608,10 @@ public class FeedbackBalls : MonoBehaviour
 
         if (pegRenderer != null) pegRenderer.enabled = false;
 
-        if (pegg != null) Destroy(pegg);
-        if (peggBg != null) Destroy(peggBg);
-
-        // Destroy the whole peg, not just this child, so a respawn doesn't stack on a leftover root
-        Transform root = GetRoot();
-        Destroy(root != transform ? root.gameObject : gameObject);
+        // HIDE instead of Destroy, so Refresh can bring back this exact object
+        if (pegg != null) pegg.SetActive(false);
+        if (peggBg != null) peggBg.SetActive(false);
+        GetRoot().gameObject.SetActive(false);
     }
 
     private IEnumerator ApplyCameraShake()
@@ -778,7 +798,7 @@ public class FeedbackBalls : MonoBehaviour
         for (int i = 0; i < pendingSpawn.Count; i++)
         {
             FeedbackBalls peg = pendingSpawn[i];
-            if (peg != null && peg.spawnHeld)
+            if (peg != null && peg.spawnHeld && peg.isActiveAndEnabled)
                 peg.StartCoroutine(peg.SpawnPopRoutine(i * stagger));
         }
         pendingSpawn.Clear();
